@@ -28,7 +28,7 @@ b { font-weight: 700; }
 #app { min-height: 100%; }
 .screen {
   position: relative; z-index: 1;
-  max-width: 940px; margin: 0 auto; padding: 18px 16px 40px;
+  max-width: 1040px; margin: 0 auto; padding: 18px 16px 40px;
   min-height: 100vh;
 }
 .screen.center {
@@ -358,9 +358,52 @@ b { font-weight: 700; }
   .floaters { display: none; }
 }
 
+/* ---------- large monitors: use the space, scale up for distance ---------- */
+@media (min-width: 1500px) {
+  .screen { max-width: 1240px; }
+  .game-grid { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 18px; }
+  .game-card { min-height: 176px; }
+  .gc-icon { font-size: 52px; }
+  .gc-title { font-size: 21px; }
+  .q-options { max-width: 660px; }
+  .q-opt { font-size: 30px; min-height: 72px; }
+}
+@media (min-width: 1920px) {
+  .screen { max-width: 1400px; }
+  .game-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .q-prompt { font-size: 38px; }
+}
+
+/* ---------- tablets / small laptops ---------- */
+@media (max-width: 700px) {
+  .screen { padding: 14px 12px 36px; }
+  .game-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+}
+
+/* ---------- phones ---------- */
 @media (max-width: 480px) {
-  .hud { justify-content: center; }
-  .hud-stats { margin-inline-start: 0; width: 100%; justify-content: center; }
-  .hud-level { width: 100%; }
-  .q-options.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  .hud { justify-content: center; gap: 8px; padding: 10px; }
+  .hud-stats { margin-inline-start: 0; order: 3; width: 100%; justify-content: center; }
+  .hud-level { order: 4; width: 100%; }
+  .chip { font-size: 15px; padding: 5px 10px; }
+  .mode-switch { width: 100%; justify-content: center; }
+  .ms-btn { flex: 1; padding: 10px 8px; font-size: 16px; }
+  .game-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .game-card { min-height: 138px; padding: 14px 10px 14px; }
+  .gc-icon { font-size: 38px; }
+  .gc-title { font-size: 17px; }
+  .gc-blurb { font-size: 12px; }
+  .q-options { gap: 10px; }
+  .q-options.cols-3, .q-options.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  .q-opt { font-size: 22px; padding: 14px 8px; min-height: 58px; }
+  .nav-btn, .btn { font-size: 17px; padding: 11px 20px; }
+  .angle-svg { width: 160px; }
+  .clock-svg { width: 128px; height: 128px; }
+  .results-card { padding: 24px 18px; }
+}
+
+/* ---------- very small phones ---------- */
+@media (max-width: 350px) {
+  .q-options.cols-3, .q-options.cols-4 { grid-template-columns: 1fr; }
+  .gc-blurb { display: none; }
 }
