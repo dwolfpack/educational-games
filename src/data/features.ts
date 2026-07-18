@@ -39,6 +39,10 @@ export const FEATURES: Feature[] = [
   { id: 'mount-carmel', nameHe: 'הר הכרמל', lat: 32.7325, lng: 35.0596, type: 'mountain', tiers: T10 },
   { id: 'mount-meron', nameHe: 'הר מירון', lat: 32.9878, lng: 35.4106, type: 'mountain', tiers: T10 },
   { id: 'golan-heights', nameHe: 'רמת הגולן', lat: 33.00, lng: 35.75, type: 'landmark', tiers: T10 },
+  { id: 'akko', nameHe: 'עכו', lat: 32.9281, lng: 35.0818, type: 'city', tiers: T10 },
+  { id: 'afula', nameHe: 'עפולה', lat: 32.6076, lng: 35.2897, type: 'city', tiers: T10 },
+  { id: 'beit-shean', nameHe: 'בית שאן', lat: 32.4969, lng: 35.4989, type: 'city', tiers: T10 },
+  { id: 'hula-valley', nameHe: 'עמק החולה', lat: 33.0500, lng: 35.6000, type: 'landmark', tiers: T10 },
 
   // --- Tier 13 additions ---
   { id: 'ashkelon', nameHe: 'אשקלון', lat: 31.6688, lng: 34.5742, type: 'city', tiers: T13 },
@@ -53,4 +57,9 @@ export const FEATURES: Feature[] = [
   { id: 'route-1', nameHe: 'כביש 1', lat: 31.90, lng: 35.00, type: 'road', tiers: T13 },
   { id: 'route-6', nameHe: 'כביש 6', lat: 32.20, lng: 34.95, type: 'road', tiers: T13 },
   { id: 'route-90', nameHe: 'כביש 90', lat: 30.50, lng: 35.35, type: 'road', tiers: T13 },
+  { id: 'yavne', nameHe: 'יבנה', lat: 31.8714, lng: 34.7402, type: 'city', tiers: T13 },
+  { id: 'kfar-saba', nameHe: 'כפר סבא', lat: 32.1858, lng: 34.9077, type: 'city', tiers: T13 },
+  { id: 'nahariya', nameHe: 'נהריה', lat: 33.0059, lng: 35.0938, type: 'city', tiers: T13 },
+  { id: 'caesarea', nameHe: 'קיסריה', lat: 32.5000, lng: 34.9000, type: 'landmark', tiers: T13 },
+  { id: 'ein-gedi', nameHe: 'עין גדי', lat: 31.4618, lng: 35.3822, type: 'landmark', tiers: T13 },
 ];
