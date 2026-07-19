@@ -56,12 +56,29 @@ export function renderGameBoard(
     if (!feature) return;
 
     const rect = svg.getBoundingClientRect();
+
+    // The SVG uses the default `xMidYMid meet` preserveAspectRatio, which
+    // scales uniformly and letterboxes (centers with padding) whenever the
+    // container's aspect ratio differs from the viewBox's. Compute the
+    // actual rendered content box so containment checks and coordinate
+    // conversion ignore the letterbox padding.
+    const scale = Math.min(rect.width / MAP_VIEWBOX.width, rect.height / MAP_VIEWBOX.height);
+    const contentWidth = MAP_VIEWBOX.width * scale;
+    const contentHeight = MAP_VIEWBOX.height * scale;
+    const offsetX = (rect.width - contentWidth) / 2;
+    const offsetY = (rect.height - contentHeight) / 2;
+
+    const contentLeft = rect.left + offsetX;
+    const contentRight = contentLeft + contentWidth;
+    const contentTop = rect.top + offsetY;
+    const contentBottom = contentTop + contentHeight;
+
     const withinMap =
-      clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom;
+      clientX >= contentLeft && clientX <= contentRight && clientY >= contentTop && clientY <= contentBottom;
     if (!withinMap) return;
 
-    const svgX = ((clientX - rect.left) / rect.width) * MAP_VIEWBOX.width;
-    const svgY = ((clientY - rect.top) / rect.height) * MAP_VIEWBOX.height;
+    const svgX = (clientX - rect.left - offsetX) / scale;
+    const svgY = (clientY - rect.top - offsetY) / scale;
     const dropLatLng = xyToLatLng({ x: svgX, y: svgY });
 
     const result = recordPlacement(session, feature, dropLatLng, tier);
