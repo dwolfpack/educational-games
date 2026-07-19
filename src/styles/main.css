@@ -1,0 +1,127 @@
+@import './fonts.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Heebo', Arial, sans-serif;
+  background: #eaf6ff;
+  color: #1a2b3c;
+  direction: rtl;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-bar {
+  display: flex;
+  justify-content: flex-start;
+  padding: 12px 16px;
+}
+
+.sound-toggle {
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  gap: 16px;
+}
+
+.tier-select, .mode-select {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.tier-select__button, .mode-select__button {
+  font-size: 22px;
+  padding: 20px;
+  border-radius: 16px;
+  border: none;
+  background: #ffcc00;
+  color: #1a2b3c;
+  cursor: pointer;
+  min-height: 56px;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.game-board__map {
+  width: 100%;
+  max-width: 320px;
+}
+
+.israel-map {
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.israel-map__border {
+  fill: #c8e6c9;
+  stroke: #2e7d32;
+  stroke-width: 2;
+}
+
+.game-board__prompt {
+  font-size: 20px;
+  text-align: center;
+}
+
+.game-board__chip {
+  font-size: 20px;
+  padding: 16px 24px;
+  border-radius: 24px;
+  background: #ff7043;
+  color: white;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  min-height: 48px;
+}
+
+.feedback-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a2b3c;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+
+@media (min-width: 600px) {
+  .tier-select, .mode-select {
+    flex-direction: row;
+  }
+
+  .game-board {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+  }
+}
