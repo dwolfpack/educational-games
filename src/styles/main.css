@@ -59,7 +59,7 @@ html, body {
   max-width: 400px;
 }
 
-.tier-select__button, .mode-select__button {
+.tier-select__button, .mode-select__button, .round-summary__restart-button {
   font-size: 22px;
   padding: 20px;
   border-radius: 16px;
@@ -68,6 +68,7 @@ html, body {
   color: #1a2b3c;
   cursor: pointer;
   min-height: 56px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
 }
 
 .game-board {
@@ -116,6 +117,7 @@ html, body {
   touch-action: none;
   user-select: none;
   min-height: 48px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
 }
 
 .game-board__connector {
@@ -164,6 +166,18 @@ html, body {
   padding: 12px 20px;
   border-radius: 12px;
   font-size: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.round-summary__heading {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.round-summary__stat {
+  font-size: 18px;
+  margin: 0;
 }
 
 @media (min-width: 600px) {
