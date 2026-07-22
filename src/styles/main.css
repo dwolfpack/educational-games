@@ -85,6 +85,12 @@ html, body {
   stroke-width: 2;
 }
 
+.israel-map__territory {
+  fill: #ffe0b2;
+  stroke: #e65100;
+  stroke-width: 1.5;
+}
+
 .game-board__prompt {
   font-size: 20px;
   text-align: center;
