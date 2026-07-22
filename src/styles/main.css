@@ -108,6 +108,29 @@ html, body {
   min-height: 48px;
 }
 
+.game-board__connector {
+  stroke: #78909c;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.game-board__pin {
+  stroke: white;
+  stroke-width: 1;
+}
+
+.game-board__pin--true {
+  fill: #1565c0;
+}
+
+.game-board__pin--guess-correct {
+  fill: #2e7d32;
+}
+
+.game-board__pin--guess-incorrect {
+  fill: #e65100;
+}
+
 .feedback-toast {
   position: fixed;
   bottom: 24px;

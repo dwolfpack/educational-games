@@ -1,6 +1,6 @@
 // src/ui/GameBoard.ts
 import type { Feature } from '../data/features';
-import { xyToLatLng, MAP_VIEWBOX } from '../map/projection';
+import { latLngToXY, xyToLatLng, MAP_VIEWBOX } from '../map/projection';
 import { renderIsraelMap } from '../map/IsraelMap';
 import type { Session } from '../engine/session';
 import { currentFeature, recordPlacement, isSessionDone } from '../engine/session';
@@ -10,6 +10,39 @@ import type { AgeTier } from '../data/tiers';
 export interface GameBoardCallbacks {
   onPlacement: (feature: Feature, result: ScoringResult) => void;
   onSessionDone: () => void;
+}
+
+function drawPlacementMarker(
+  svgEl: SVGSVGElement,
+  feature: Feature,
+  guessPoint: { x: number; y: number },
+  result: ScoringResult
+): void {
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const truePoint = latLngToXY({ lat: feature.lat, lng: feature.lng });
+
+  const connector = document.createElementNS(svgNS, 'line');
+  connector.setAttribute('x1', truePoint.x.toFixed(2));
+  connector.setAttribute('y1', truePoint.y.toFixed(2));
+  connector.setAttribute('x2', guessPoint.x.toFixed(2));
+  connector.setAttribute('y2', guessPoint.y.toFixed(2));
+  connector.setAttribute('class', 'game-board__connector');
+  svgEl.appendChild(connector);
+
+  const truePin = document.createElementNS(svgNS, 'circle');
+  truePin.setAttribute('cx', truePoint.x.toFixed(2));
+  truePin.setAttribute('cy', truePoint.y.toFixed(2));
+  truePin.setAttribute('r', '4');
+  truePin.setAttribute('class', 'game-board__pin game-board__pin--true');
+  svgEl.appendChild(truePin);
+
+  const guessPin = document.createElementNS(svgNS, 'circle');
+  guessPin.setAttribute('cx', guessPoint.x.toFixed(2));
+  guessPin.setAttribute('cy', guessPoint.y.toFixed(2));
+  guessPin.setAttribute('r', '4');
+  const guessModifier = result.isCorrect ? 'game-board__pin--guess-correct' : 'game-board__pin--guess-incorrect';
+  guessPin.setAttribute('class', `game-board__pin ${guessModifier}`);
+  svgEl.appendChild(guessPin);
 }
 
 export function renderGameBoard(
@@ -82,6 +115,7 @@ export function renderGameBoard(
     const dropLatLng = xyToLatLng({ x: svgX, y: svgY });
 
     const result = recordPlacement(session, feature, dropLatLng, tier);
+    drawPlacementMarker(svg, feature, { x: svgX, y: svgY }, result);
     callbacks.onPlacement(feature, result);
 
     if (isSessionDone(session)) {
