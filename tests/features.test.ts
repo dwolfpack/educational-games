@@ -1,7 +1,7 @@
 // tests/features.test.ts
 import { describe, it, expect } from 'vitest';
 import { FEATURES } from '../src/data/features';
-import { ISRAEL_BORDER } from '../src/data/israelBorder';
+import { ISRAEL_BORDER, GAZA_STRIP, WEST_BANK } from '../src/data/israelBorder';
 
 describe('feature data', () => {
   it('has unique ids', () => {
@@ -41,5 +41,47 @@ describe('israel border', () => {
 
   it('has at least 15 points for a recognizable shape', () => {
     expect(ISRAEL_BORDER.length).toBeGreaterThanOrEqual(15);
+  });
+
+  it('has a much more detailed shape than the old 23-point stylized version', () => {
+    expect(ISRAEL_BORDER.length).toBeGreaterThanOrEqual(80);
+  });
+});
+
+describe('gaza strip', () => {
+  it('has a closed polygon (first point equals last point)', () => {
+    expect(GAZA_STRIP[0]).toEqual(GAZA_STRIP[GAZA_STRIP.length - 1]);
+  });
+
+  it('has at least 5 points', () => {
+    expect(GAZA_STRIP.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('sits within the expected coastal-strip coordinate range', () => {
+    for (const p of GAZA_STRIP) {
+      expect(p.lat).toBeGreaterThan(31);
+      expect(p.lat).toBeLessThan(31.7);
+      expect(p.lng).toBeGreaterThan(34);
+      expect(p.lng).toBeLessThan(34.6);
+    }
+  });
+});
+
+describe('west bank', () => {
+  it('has a closed polygon (first point equals last point)', () => {
+    expect(WEST_BANK[0]).toEqual(WEST_BANK[WEST_BANK.length - 1]);
+  });
+
+  it('has at least 20 points', () => {
+    expect(WEST_BANK.length).toBeGreaterThanOrEqual(20);
+  });
+
+  it('sits within the expected inland coordinate range', () => {
+    for (const p of WEST_BANK) {
+      expect(p.lat).toBeGreaterThan(31.3);
+      expect(p.lat).toBeLessThan(32.6);
+      expect(p.lng).toBeGreaterThan(34.8);
+      expect(p.lng).toBeLessThan(35.7);
+    }
   });
 });
