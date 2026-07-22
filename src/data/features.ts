@@ -24,6 +24,7 @@ export const FEATURES: Feature[] = [
   { id: 'beer-sheva', nameHe: 'באר שבע', lat: 31.2518, lng: 34.7913, type: 'city', tiers: T6 },
   { id: 'eilat', nameHe: 'אילת', lat: 29.5581, lng: 34.9482, type: 'city', tiers: T6 },
   { id: 'mediterranean-sea', nameHe: 'הים התיכון', lat: 32.30, lng: 34.30, type: 'sea', tiers: T6 },
+  { id: 'red-sea', nameHe: 'ים סוף', lat: 29.55, lng: 34.92, type: 'sea', tiers: T6 },
   { id: 'sea-of-galilee', nameHe: 'הכנרת', lat: 32.80, lng: 35.59, type: 'lake', tiers: T6 },
   { id: 'dead-sea', nameHe: 'ים המלח', lat: 31.50, lng: 35.47, type: 'lake', tiers: T6 },
 

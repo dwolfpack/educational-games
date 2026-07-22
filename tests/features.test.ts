@@ -9,11 +9,20 @@ describe('feature data', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('has at least 8 items for tier 6, 15 for tier 10, 25 for tier 13', () => {
+  it('has at least 9 items for tier 6, 15 for tier 10, 25 for tier 13', () => {
     const count = (tier: 6 | 10 | 13) => FEATURES.filter((f) => f.tiers.includes(tier)).length;
-    expect(count(6)).toBeGreaterThanOrEqual(8);
+    expect(count(6)).toBeGreaterThanOrEqual(9);
     expect(count(10)).toBeGreaterThanOrEqual(15);
     expect(count(13)).toBeGreaterThanOrEqual(25);
+  });
+
+  it('includes the Red Sea as a tier-6/10/13 item', () => {
+    const redSea = FEATURES.find((f) => f.id === 'red-sea');
+    expect(redSea).toBeDefined();
+    expect(redSea!.type).toBe('sea');
+    expect(redSea!.tiers).toContain(6);
+    expect(redSea!.tiers).toContain(10);
+    expect(redSea!.tiers).toContain(13);
   });
 
   it('makes tier 6 a subset of tier 10, and tier 10 a subset of tier 13', () => {
