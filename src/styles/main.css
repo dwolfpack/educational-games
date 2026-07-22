@@ -114,20 +114,33 @@ html, body {
   stroke-dasharray: 3 3;
 }
 
-.game-board__pin {
+.game-board__marker-dot {
   stroke: white;
   stroke-width: 1;
 }
 
-.game-board__pin--true {
+.game-board__marker-text {
+  fill: white;
+  font-size: 9px;
+  font-family: 'Heebo', Arial, sans-serif;
+  pointer-events: none;
+}
+
+.game-board__marker--true .game-board__marker-dot,
+.game-board__marker--true .game-board__marker-bubble,
+.game-board__marker--true .game-board__marker-tail {
   fill: #1565c0;
 }
 
-.game-board__pin--guess-correct {
+.game-board__marker--guess-correct .game-board__marker-dot,
+.game-board__marker--guess-correct .game-board__marker-bubble,
+.game-board__marker--guess-correct .game-board__marker-tail {
   fill: #2e7d32;
 }
 
-.game-board__pin--guess-incorrect {
+.game-board__marker--guess-incorrect .game-board__marker-dot,
+.game-board__marker--guess-incorrect .game-board__marker-bubble,
+.game-board__marker--guess-incorrect .game-board__marker-tail {
   fill: #e65100;
 }
 

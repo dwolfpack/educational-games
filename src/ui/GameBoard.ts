@@ -12,6 +12,60 @@ export interface GameBoardCallbacks {
   onSessionDone: () => void;
 }
 
+function createLabelMarker(
+  svgEl: SVGSVGElement,
+  point: { x: number; y: number },
+  nameHe: string,
+  modifierClass: string
+): void {
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const group = document.createElementNS(svgNS, 'g');
+  group.setAttribute('class', `game-board__marker ${modifierClass}`);
+  svgEl.appendChild(group);
+
+  const dot = document.createElementNS(svgNS, 'circle');
+  dot.setAttribute('cx', point.x.toFixed(2));
+  dot.setAttribute('cy', point.y.toFixed(2));
+  dot.setAttribute('r', '3');
+  dot.setAttribute('class', 'game-board__marker-dot');
+  group.appendChild(dot);
+
+  const bubbleCenterY = point.y - 16;
+
+  const text = document.createElementNS(svgNS, 'text');
+  text.setAttribute('x', point.x.toFixed(2));
+  text.setAttribute('y', bubbleCenterY.toFixed(2));
+  text.setAttribute('text-anchor', 'middle');
+  text.setAttribute('dominant-baseline', 'middle');
+  text.setAttribute('class', 'game-board__marker-text');
+  text.textContent = nameHe;
+  group.appendChild(text);
+
+  const textBBox = text.getBBox();
+  const paddingX = 5;
+  const paddingY = 3;
+
+  const bubble = document.createElementNS(svgNS, 'rect');
+  bubble.setAttribute('x', (textBBox.x - paddingX).toFixed(2));
+  bubble.setAttribute('y', (textBBox.y - paddingY).toFixed(2));
+  bubble.setAttribute('width', (textBBox.width + paddingX * 2).toFixed(2));
+  bubble.setAttribute('height', (textBBox.height + paddingY * 2).toFixed(2));
+  bubble.setAttribute('rx', '5');
+  bubble.setAttribute('class', 'game-board__marker-bubble');
+  group.insertBefore(bubble, text);
+
+  const tailTopY = textBBox.y + textBBox.height + paddingY;
+  const tailBottomY = point.y - 3;
+  const tailHalfWidth = 3;
+  const tail = document.createElementNS(svgNS, 'path');
+  tail.setAttribute(
+    'd',
+    `M ${(point.x - tailHalfWidth).toFixed(2)} ${tailTopY.toFixed(2)} L ${point.x.toFixed(2)} ${tailBottomY.toFixed(2)} L ${(point.x + tailHalfWidth).toFixed(2)} ${tailTopY.toFixed(2)} Z`
+  );
+  tail.setAttribute('class', 'game-board__marker-tail');
+  group.insertBefore(tail, text);
+}
+
 function drawPlacementMarker(
   svgEl: SVGSVGElement,
   feature: Feature,
@@ -29,20 +83,12 @@ function drawPlacementMarker(
   connector.setAttribute('class', 'game-board__connector');
   svgEl.appendChild(connector);
 
-  const truePin = document.createElementNS(svgNS, 'circle');
-  truePin.setAttribute('cx', truePoint.x.toFixed(2));
-  truePin.setAttribute('cy', truePoint.y.toFixed(2));
-  truePin.setAttribute('r', '4');
-  truePin.setAttribute('class', 'game-board__pin game-board__pin--true');
-  svgEl.appendChild(truePin);
+  createLabelMarker(svgEl, truePoint, feature.nameHe, 'game-board__marker--true');
 
-  const guessPin = document.createElementNS(svgNS, 'circle');
-  guessPin.setAttribute('cx', guessPoint.x.toFixed(2));
-  guessPin.setAttribute('cy', guessPoint.y.toFixed(2));
-  guessPin.setAttribute('r', '4');
-  const guessModifier = result.isCorrect ? 'game-board__pin--guess-correct' : 'game-board__pin--guess-incorrect';
-  guessPin.setAttribute('class', `game-board__pin ${guessModifier}`);
-  svgEl.appendChild(guessPin);
+  const guessModifier = result.isCorrect
+    ? 'game-board__marker--guess-correct'
+    : 'game-board__marker--guess-incorrect';
+  createLabelMarker(svgEl, guessPoint, feature.nameHe, guessModifier);
 }
 
 export function renderGameBoard(
