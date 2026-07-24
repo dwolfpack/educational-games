@@ -1,7 +1,7 @@
 // src/map/IsraelMap.ts
 import { latLngToXY, MAP_VIEWBOX } from './projection';
 import type { LatLng } from './projection';
-import { ISRAEL_BORDER, GAZA_STRIP, WEST_BANK } from '../data/israelBorder';
+import { ISRAEL_BORDER, GAZA_STRIP, WEST_BANK, DEAD_SEA, SEA_OF_GALILEE } from '../data/israelBorder';
 
 function polygonToSvgPath(polygon: LatLng[]): string {
   const points = polygon.map(latLngToXY);
@@ -32,6 +32,16 @@ export function renderIsraelMap(container: HTMLElement): SVGSVGElement {
   westBankPath.setAttribute('d', polygonToSvgPath(WEST_BANK));
   westBankPath.setAttribute('class', 'israel-map__territory');
   svg.appendChild(westBankPath);
+
+  const deadSeaPath = document.createElementNS(svgNS, 'path');
+  deadSeaPath.setAttribute('d', polygonToSvgPath(DEAD_SEA));
+  deadSeaPath.setAttribute('class', 'israel-map__lake');
+  svg.appendChild(deadSeaPath);
+
+  const galileePath = document.createElementNS(svgNS, 'path');
+  galileePath.setAttribute('d', polygonToSvgPath(SEA_OF_GALILEE));
+  galileePath.setAttribute('class', 'israel-map__lake');
+  svg.appendChild(galileePath);
 
   container.innerHTML = '';
   container.appendChild(svg);
