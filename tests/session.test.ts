@@ -27,8 +27,10 @@ describe('session engine', () => {
     const feature = currentFeature(session)!;
     const result = recordPlacement(session, feature, { lat: feature.lat, lng: feature.lng }, 6);
     expect(result.isCorrect).toBe(true);
+    expect(result.points).toBe(100);
     expect(session.index).toBe(1);
     expect(session.results.length).toBe(1);
+    expect(session.results[0].points).toBe(100);
   });
 
   it('reports done once every item has been placed', () => {
@@ -41,7 +43,7 @@ describe('session engine', () => {
     expect(currentFeature(session)).toBeUndefined();
   });
 
-  it('summarizes accuracy and average distance', () => {
+  it('summarizes accuracy, average distance, and total score', () => {
     const session = createSession(6, 'quick');
     for (const feature of session.items) {
       recordPlacement(session, feature, { lat: feature.lat, lng: feature.lng }, 6);
@@ -51,5 +53,6 @@ describe('session engine', () => {
     expect(summary.correct).toBe(session.items.length);
     expect(summary.accuracy).toBe(1);
     expect(summary.avgDistanceKm).toBeCloseTo(0, 6);
+    expect(summary.totalScore).toBe(session.items.length * 100);
   });
 });

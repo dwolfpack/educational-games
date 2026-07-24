@@ -14,6 +14,7 @@ export interface SessionResult {
   featureId: string;
   distanceKm: number;
   isCorrect: boolean;
+  points: number;
 }
 
 export interface Session {
@@ -50,7 +51,7 @@ export function recordPlacement(
 ): ScoringResult {
   const distanceKm = haversineDistanceKm({ lat: feature.lat, lng: feature.lng }, dropLatLng);
   const result = evaluatePlacement(distanceKm, TIER_CONFIG[tier].toleranceKm);
-  session.results.push({ featureId: feature.id, distanceKm, isCorrect: result.isCorrect });
+  session.results.push({ featureId: feature.id, distanceKm, isCorrect: result.isCorrect, points: result.points });
   session.index += 1;
   return result;
 }
@@ -63,5 +64,6 @@ export function sessionSummary(session: Session) {
   const total = session.results.length;
   const correct = session.results.filter((r) => r.isCorrect).length;
   const avgDistanceKm = total === 0 ? 0 : session.results.reduce((sum, r) => sum + r.distanceKm, 0) / total;
-  return { total, correct, accuracy: total === 0 ? 0 : correct / total, avgDistanceKm };
+  const totalScore = session.results.reduce((sum, r) => sum + r.points, 0);
+  return { total, correct, accuracy: total === 0 ? 0 : correct / total, avgDistanceKm, totalScore };
 }
