@@ -29,7 +29,9 @@ export function saveRoundResult(
     bestAvgDistanceKm: existing
       ? Math.min(existing.bestAvgDistanceKm, summary.avgDistanceKm)
       : summary.avgDistanceKm,
-    bestScore: existing ? Math.max(existing.bestScore, summary.score) : summary.score,
+    bestScore: existing && typeof existing.bestScore === 'number'
+      ? Math.max(existing.bestScore, summary.score)
+      : summary.score,
     timesPlayed: existing ? existing.timesPlayed + 1 : 1,
   };
   localStorage.setItem(key(tier, mode), JSON.stringify(entry));

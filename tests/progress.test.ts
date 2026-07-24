@@ -44,4 +44,15 @@ describe('progress store', () => {
     expect(loadProgress(10, 'quick')!.bestAccuracy).toBe(0.4);
     expect(loadProgress(6, 'full')).toBeNull();
   });
+
+  it('treats a legacy entry missing bestScore as no baseline, instead of producing NaN', () => {
+    localStorage.setItem(
+      'geo-game-il:progress:6:quick',
+      JSON.stringify({ bestAccuracy: 0.125, bestAvgDistanceKm: 89.87, timesPlayed: 3 })
+    );
+    const progress = saveRoundResult(6, 'quick', { accuracy: 0.7, avgDistanceKm: 12, score: 280 });
+    expect(progress.bestScore).toBe(280);
+    expect(Number.isNaN(progress.bestScore)).toBe(false);
+    expect(loadProgress(6, 'quick')!.bestScore).toBe(280);
+  });
 });
