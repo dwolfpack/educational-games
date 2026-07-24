@@ -29,6 +29,7 @@ export function showRoundSummary(
   const progress = saveRoundResult(tier, mode, {
     accuracy: summary.accuracy,
     avgDistanceKm: summary.avgDistanceKm,
+    score: summary.totalScore,
   });
 
   container.innerHTML = '';
@@ -42,6 +43,11 @@ export function showRoundSummary(
   stats.className = 'round-summary__stat';
   stats.textContent = `נכונים: ${summary.correct} מתוך ${summary.total} | מרחק ממוצע: ${summary.avgDistanceKm.toFixed(1)} ק"מ`;
   container.appendChild(stats);
+
+  const score = document.createElement('p');
+  score.className = 'round-summary__stat';
+  score.textContent = `ניקוד: ${summary.totalScore} | שיא ניקוד: ${progress.bestScore}`;
+  container.appendChild(score);
 
   const best = document.createElement('p');
   best.className = 'round-summary__stat';

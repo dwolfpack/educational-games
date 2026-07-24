@@ -5,6 +5,7 @@ import type { GameMode } from '../engine/session';
 export interface ProgressEntry {
   bestAccuracy: number;
   bestAvgDistanceKm: number;
+  bestScore: number;
   timesPlayed: number;
 }
 
@@ -20,7 +21,7 @@ export function loadProgress(tier: AgeTier, mode: GameMode): ProgressEntry | nul
 export function saveRoundResult(
   tier: AgeTier,
   mode: GameMode,
-  summary: { accuracy: number; avgDistanceKm: number }
+  summary: { accuracy: number; avgDistanceKm: number; score: number }
 ): ProgressEntry {
   const existing = loadProgress(tier, mode);
   const entry: ProgressEntry = {
@@ -28,6 +29,7 @@ export function saveRoundResult(
     bestAvgDistanceKm: existing
       ? Math.min(existing.bestAvgDistanceKm, summary.avgDistanceKm)
       : summary.avgDistanceKm,
+    bestScore: existing ? Math.max(existing.bestScore, summary.score) : summary.score,
     timesPlayed: existing ? existing.timesPlayed + 1 : 1,
   };
   localStorage.setItem(key(tier, mode), JSON.stringify(entry));

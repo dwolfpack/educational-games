@@ -24,22 +24,22 @@ describe('progress store', () => {
   });
 
   it('saves and loads a round result', () => {
-    saveRoundResult(6, 'quick', { accuracy: 0.75, avgDistanceKm: 10 });
+    saveRoundResult(6, 'quick', { accuracy: 0.75, avgDistanceKm: 10, score: 320 });
     const progress = loadProgress(6, 'quick');
-    expect(progress).toEqual({ bestAccuracy: 0.75, bestAvgDistanceKm: 10, timesPlayed: 1 });
+    expect(progress).toEqual({ bestAccuracy: 0.75, bestAvgDistanceKm: 10, bestScore: 320, timesPlayed: 1 });
   });
 
-  it('keeps the best accuracy and lowest avg distance across rounds, and increments timesPlayed', () => {
-    saveRoundResult(6, 'quick', { accuracy: 0.5, avgDistanceKm: 20 });
-    saveRoundResult(6, 'quick', { accuracy: 0.9, avgDistanceKm: 8 });
-    saveRoundResult(6, 'quick', { accuracy: 0.6, avgDistanceKm: 15 });
+  it('keeps the best accuracy, lowest avg distance, and highest score across rounds, and increments timesPlayed', () => {
+    saveRoundResult(6, 'quick', { accuracy: 0.5, avgDistanceKm: 20, score: 200 });
+    saveRoundResult(6, 'quick', { accuracy: 0.9, avgDistanceKm: 8, score: 500 });
+    saveRoundResult(6, 'quick', { accuracy: 0.6, avgDistanceKm: 15, score: 300 });
     const progress = loadProgress(6, 'quick');
-    expect(progress).toEqual({ bestAccuracy: 0.9, bestAvgDistanceKm: 8, timesPlayed: 3 });
+    expect(progress).toEqual({ bestAccuracy: 0.9, bestAvgDistanceKm: 8, bestScore: 500, timesPlayed: 3 });
   });
 
   it('keeps tiers and modes independent', () => {
-    saveRoundResult(6, 'quick', { accuracy: 0.8, avgDistanceKm: 5 });
-    saveRoundResult(10, 'quick', { accuracy: 0.4, avgDistanceKm: 30 });
+    saveRoundResult(6, 'quick', { accuracy: 0.8, avgDistanceKm: 5, score: 400 });
+    saveRoundResult(10, 'quick', { accuracy: 0.4, avgDistanceKm: 30, score: 100 });
     expect(loadProgress(6, 'quick')!.bestAccuracy).toBe(0.8);
     expect(loadProgress(10, 'quick')!.bestAccuracy).toBe(0.4);
     expect(loadProgress(6, 'full')).toBeNull();
