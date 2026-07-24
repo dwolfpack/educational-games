@@ -126,6 +126,10 @@ html, body {
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
 }
 
+.game-board__chip--dragging {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
 .game-board__connector {
   stroke: #78909c;
   stroke-width: 1;

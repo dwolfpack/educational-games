@@ -135,6 +135,7 @@ export function renderGameBoard(
     promptEl.textContent = `גררו את "${feature.nameHe}" למקום הנכון על המפה`;
     chipEl.textContent = feature.nameHe;
     chipEl.style.transform = '';
+    chipEl.classList.remove('game-board__chip--dragging');
   }
 
   function handleDrop(clientX: number, clientY: number): void {
@@ -183,24 +184,28 @@ export function renderGameBoard(
   let dragging = false;
   let originX = 0;
   let originY = 0;
+  const DRAG_SCALE = 0.6;
+  const DRAG_LIFT_PX = 50;
 
   chipEl.addEventListener('pointerdown', (e) => {
     dragging = true;
     originX = e.clientX;
     originY = e.clientY;
     chipEl.setPointerCapture(e.pointerId);
+    chipEl.classList.add('game-board__chip--dragging');
   });
 
   chipEl.addEventListener('pointermove', (e) => {
     if (!dragging) return;
     const dx = e.clientX - originX;
     const dy = e.clientY - originY;
-    chipEl.style.transform = `translate(${dx}px, ${dy}px)`;
+    chipEl.style.transform = `translate(${dx}px, ${dy - DRAG_LIFT_PX}px) scale(${DRAG_SCALE})`;
   });
 
   chipEl.addEventListener('pointerup', (e) => {
     if (!dragging) return;
     dragging = false;
+    chipEl.classList.remove('game-board__chip--dragging');
     handleDrop(e.clientX, e.clientY);
   });
 
