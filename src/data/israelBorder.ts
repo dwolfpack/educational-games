@@ -170,3 +170,36 @@ export const WEST_BANK: LatLng[] = [
   { lat: 31.5624, lng: 35.4654 },
   { lat: 31.4793, lng: 35.4506 },
 ];
+
+// Dead Sea, from Natural Earth 1:50m Physical Lakes (public domain),
+// deduplicated and rounded to 4 decimal places.
+export const DEAD_SEA: LatLng[] = [
+  { lat: 31.7242, lng: 35.5854 },
+  { lat: 31.5740, lng: 35.5668 },
+  { lat: 31.3591, lng: 35.5451 },
+  { lat: 31.3272, lng: 35.5210 },
+  { lat: 31.3254, lng: 35.4229 },
+  { lat: 31.3482, lng: 35.4031 },
+  { lat: 31.4924, lng: 35.4021 },
+  { lat: 31.6186, lng: 35.4214 },
+  { lat: 31.7104, lng: 35.4626 },
+  { lat: 31.7559, lng: 35.5220 },
+  { lat: 31.7655, lng: 35.5590 },
+  { lat: 31.7242, lng: 35.5854 },
+];
+
+// Sea of Galilee (Kinneret), from Natural Earth 1:50m Physical Lakes
+// (public domain), deduplicated and rounded to 4 decimal places.
+export const SEA_OF_GALILEE: LatLng[] = [
+  { lat: 32.7816, lng: 35.6316 },
+  { lat: 32.7492, lng: 35.6159 },
+  { lat: 32.7203, lng: 35.5769 },
+  { lat: 32.7496, lng: 35.5513 },
+  { lat: 32.8034, lng: 35.5339 },
+  { lat: 32.8556, lng: 35.5392 },
+  { lat: 32.8916, lng: 35.5650 },
+  { lat: 32.8997, lng: 35.5989 },
+  { lat: 32.8784, lng: 35.6229 },
+  { lat: 32.8338, lng: 35.6358 },
+  { lat: 32.7816, lng: 35.6316 },
+];

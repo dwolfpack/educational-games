@@ -1,7 +1,7 @@
 // tests/features.test.ts
 import { describe, it, expect } from 'vitest';
 import { FEATURES } from '../src/data/features';
-import { ISRAEL_BORDER, GAZA_STRIP, WEST_BANK } from '../src/data/israelBorder';
+import { ISRAEL_BORDER, GAZA_STRIP, WEST_BANK, DEAD_SEA, SEA_OF_GALILEE } from '../src/data/israelBorder';
 
 describe('feature data', () => {
   it('has unique ids', () => {
@@ -90,6 +90,44 @@ describe('west bank', () => {
       expect(p.lat).toBeGreaterThan(31.3);
       expect(p.lat).toBeLessThan(32.6);
       expect(p.lng).toBeGreaterThan(34.8);
+      expect(p.lng).toBeLessThan(35.7);
+    }
+  });
+});
+
+describe('dead sea shape', () => {
+  it('has a closed polygon (first point equals last point)', () => {
+    expect(DEAD_SEA[0]).toEqual(DEAD_SEA[DEAD_SEA.length - 1]);
+  });
+
+  it('has at least 8 points', () => {
+    expect(DEAD_SEA.length).toBeGreaterThanOrEqual(8);
+  });
+
+  it('sits within the expected coordinate range', () => {
+    for (const p of DEAD_SEA) {
+      expect(p.lat).toBeGreaterThan(31.2);
+      expect(p.lat).toBeLessThan(31.8);
+      expect(p.lng).toBeGreaterThan(35.3);
+      expect(p.lng).toBeLessThan(35.7);
+    }
+  });
+});
+
+describe('sea of galilee shape', () => {
+  it('has a closed polygon (first point equals last point)', () => {
+    expect(SEA_OF_GALILEE[0]).toEqual(SEA_OF_GALILEE[SEA_OF_GALILEE.length - 1]);
+  });
+
+  it('has at least 8 points', () => {
+    expect(SEA_OF_GALILEE.length).toBeGreaterThanOrEqual(8);
+  });
+
+  it('sits within the expected coordinate range', () => {
+    for (const p of SEA_OF_GALILEE) {
+      expect(p.lat).toBeGreaterThan(32.6);
+      expect(p.lat).toBeLessThan(33.0);
+      expect(p.lng).toBeGreaterThan(35.4);
       expect(p.lng).toBeLessThan(35.7);
     }
   });
