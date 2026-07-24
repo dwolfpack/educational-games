@@ -79,6 +79,12 @@ html, body {
   width: 100%;
 }
 
+.game-board__score {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
 .game-board__map {
   width: 100%;
   max-width: 320px;

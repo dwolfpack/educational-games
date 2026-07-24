@@ -99,8 +99,15 @@ export function renderGameBoard(
 ): void {
   container.innerHTML = '';
 
+  let cumulativeScore = 0;
+
   const boardEl = document.createElement('div');
   boardEl.className = 'game-board';
+
+  const scoreEl = document.createElement('p');
+  scoreEl.className = 'game-board__score';
+  scoreEl.textContent = 'ניקוד: 0';
+  boardEl.appendChild(scoreEl);
 
   const mapContainer = document.createElement('div');
   mapContainer.className = 'game-board__map';
@@ -162,6 +169,8 @@ export function renderGameBoard(
 
     const result = recordPlacement(session, feature, dropLatLng, tier);
     drawPlacementMarker(svg, feature, { x: svgX, y: svgY }, result);
+    cumulativeScore += result.points;
+    scoreEl.textContent = `ניקוד: ${cumulativeScore}`;
     callbacks.onPlacement(feature, result);
 
     if (isSessionDone(session)) {
