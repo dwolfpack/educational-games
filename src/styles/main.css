@@ -90,6 +90,18 @@ html, body {
   max-width: 320px;
 }
 
+@media (max-width: 599px) {
+  .game-board__map {
+    /* The map's viewBox is 300x800 (real Israel proportions), so height =
+       width * (800/300). Capping width at 55vh * (300/800) guarantees the
+       rendered height never exceeds 55vh, keeping the drag chip on-screen
+       below it on narrow mobile viewports without distorting the shape.
+       Scoped to mobile widths only — desktop/tablet (>=600px, where the
+       layout switches to a row below) keeps the full 320px map. */
+    max-width: min(320px, calc(55vh * 0.375));
+  }
+}
+
 .israel-map {
   width: 100%;
   height: auto;
@@ -149,7 +161,7 @@ html, body {
 
 .game-board__marker-text {
   fill: white;
-  font-size: 9px;
+  font-size: 13px;
   font-family: 'Heebo', Arial, sans-serif;
   pointer-events: none;
 }

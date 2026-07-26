@@ -30,7 +30,7 @@ function createLabelMarker(
   dot.setAttribute('class', 'game-board__marker-dot');
   group.appendChild(dot);
 
-  const bubbleCenterY = point.y - 16;
+  const bubbleCenterY = point.y - 20;
 
   const text = document.createElementNS(svgNS, 'text');
   text.setAttribute('x', point.x.toFixed(2));
@@ -42,8 +42,8 @@ function createLabelMarker(
   group.appendChild(text);
 
   const textBBox = text.getBBox();
-  const paddingX = 5;
-  const paddingY = 3;
+  const paddingX = 7;
+  const paddingY = 4;
 
   const bubble = document.createElementNS(svgNS, 'rect');
   bubble.setAttribute('x', (textBBox.x - paddingX).toFixed(2));
