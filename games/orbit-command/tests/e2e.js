@@ -66,6 +66,9 @@ async function answer(page) {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(url);
     await page.waitForSelector(".missions");
+    await page.waitForTimeout(600);
+    check(await page.isVisible(".orrery"), vp.name + ": solar-system map shows");
+    check((await page.$$(".orrery-btn")).length === 6, vp.name + ": six planets on the map");
     const overflow = () => page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     check(!(await overflow()), vp.name + ": home has no sideways scroll");
     check((await page.$$(".mission")).length === 6, vp.name + ": six missions listed");
@@ -86,8 +89,8 @@ async function answer(page) {
         if (label.includes("לסיכום")) break;
         if (mi === 5 && n === 0) { await page.waitForTimeout(2500); await page.screenshot({ path: `${shots}/${vp.name}-3-arcade.png` }); }
       }
-      await page.waitForSelector(".big-patch");
-      check((await page.textContent(".big-patch")) === "🥇", `${vp.name}: mission ${mi + 1} earns gold`);
+      await page.waitForSelector(".medal");
+      check(await page.$eval(".medal", (m) => m.classList.contains("gold")), `${vp.name}: mission ${mi + 1} earns gold`);
       if (mi === 0) await page.screenshot({ path: `${shots}/${vp.name}-4-result.png` });
     }
 

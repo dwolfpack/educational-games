@@ -1,12 +1,13 @@
 /* Orbit Command service worker — network-first, with an offline copy of the game's files.
  * Bump VERSION whenever any cached file changes so old caches are dropped. */
-var VERSION = "orbit-command-v1";
+var VERSION = "orbit-command-v2";
 var FILES = [
   "./",
   "./index.html",
   "./style.css",
   "./logic.js",
   "./ui.js",
+  "./fx.js",
   "./manifest.webmanifest",
   "./icon.svg"
 ];

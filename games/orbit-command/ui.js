@@ -65,31 +65,10 @@
   soundBtn.addEventListener("click", function () { muted = !muted; try { localStorage.setItem("geo-sound-muted", muted ? "1" : "0"); } catch (e) {} paintSound(); });
   paintSound();
 
-  // ---------- starfield ----------
-  var sc = document.getElementById("stars"), sx = sc.getContext("2d"), starList = [], warp = 0;
-  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function sizeStars() {
-    var d = Math.min(2, window.devicePixelRatio || 1);
-    sc.width = innerWidth * d; sc.height = innerHeight * d; sx.setTransform(d, 0, 0, d, 0, 0);
-    starList = []; for (var i = 0; i < Math.min(220, innerWidth * innerHeight / 5000); i++) starList.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, z: Math.random() * .9 + .1 });
-  }
-  function drawStars() {
-    sx.fillStyle = "#070B1F"; sx.fillRect(0, 0, innerWidth, innerHeight);
-    var g = sx.createRadialGradient(innerWidth * .8, innerHeight * .15, 0, innerWidth * .8, innerHeight * .15, innerWidth * .7);
-    g.addColorStop(0, "rgba(120,80,255,.18)"); g.addColorStop(1, "rgba(0,0,0,0)"); sx.fillStyle = g; sx.fillRect(0, 0, innerWidth, innerHeight);
-    for (var i = 0; i < starList.length; i++) {
-      var s = starList[i];
-      if (!reduced) { s.y += s.z * (.15 + warp * 6); if (s.y > innerHeight) { s.y = 0; s.x = Math.random() * innerWidth; } }
-      sx.fillStyle = "rgba(255,255,255," + (.35 + s.z * .6) + ")";
-      var len = 1 + warp * 10 * s.z;
-      sx.fillRect(s.x, s.y, s.z * 1.8, s.z * 1.8 * len);
-    }
-    warp *= .94;
-    if (!reduced) requestAnimationFrame(drawStars);
-  }
-  addEventListener("resize", function () { sizeStars(); if (reduced) drawStars(); });
-  sizeStars(); drawStars();
-  function boost() { warp = 1; }
+  // ---------- background (nebula + parallax stars, see fx.js) ----------
+  var reduced = FX.reduced;
+  FX.background(document.getElementById("stars"));
+  function boost() { FX.warp(); }
 
   // ---------- confetti ----------
   function burst(n) {
@@ -152,11 +131,11 @@
     var d = OC.daysUntil(OC.TEST_DATE);
     screen(h("div", { class: "stack" },
       h("section", { class: "hero" },
-        h("div", { class: "ship", "aria-hidden": "true", text: "🚀" }),
         h("p", { class: "eyebrow", text: "יחידה 1 · אסטרונומיה – מסע בחלל ובזמן" }),
         h("h1", { text: "פיקוד המסלול" }),
         h("p", { class: "soft", text: d >= 0 ? "שש משימות, מהמפץ הגדול ועד השביטים – והכנה מלאה למבחן ב־2.12." : "שש משימות, מהמפץ הגדול ועד השביטים." }),
         nextM ? h("button", { class: "btn primary", style: "margin-top:8px;min-width:240px", onclick: function () { sfx.click(); showBrief(nextM); }, text: Object.keys(S.best).length ? "למשימה הבאה ›" : "שיגור! ›" }) : null),
+      FX.missionMap(OC.MISSIONS, function (id) { return S.best[id] ? S.best[id].patch : null; }, nextM ? nextM.id : null, function (m) { sfx.click(); showBrief(m); }),
       h("div", { class: "side-actions" },
         review.length ? h("button", { class: "tile hot", onclick: function () { sfx.click(); startReview(); } },
           h("span", { class: "ic", text: "🔁" }), h("span", {}, h("b", { text: "חזרה על טעויות" }), h("small", { text: review.length + " שאלות מחכות לתיקון" }))) : null,
@@ -168,7 +147,7 @@
       h("div", { class: "missions" }, OC.MISSIONS.map(function (m, i) {
         var b = S.best[m.id];
         return h("button", { class: "mission", style: "--c:" + m.color, onclick: function () { sfx.click(); showBrief(m); } },
-          h("span", { class: "planet", "aria-hidden": "true", text: m.icon }),
+          h("span", { class: "planet" }, FX.planetCanvas(FX.SPECS[m.id], 58, false)),
           h("span", {}, h("b", { text: (i + 1) + ". " + m.name }), h("small", { text: m.sub + (m.arcade ? " · שלב טיסה" : "") })),
           b ? h("span", { class: "patch", title: "שיא: " + Math.round(b.acc * 100) + "%", text: PATCH_ICON[b.patch] }) : null);
       }))
@@ -180,7 +159,7 @@
   function showBrief(m) {
     screen(h("div", { class: "stack card", style: "--c:" + m.color },
       h("div", { style: "display:flex;gap:14px;align-items:center" },
-        h("span", { class: "mission", style: "--c:" + m.color + ";padding:0;border:0;background:none;min-height:0" }, h("span", { class: "planet", text: m.icon })),
+        h("span", { class: "brief-planet" }, FX.planetCanvas(FX.SPECS[m.id], 110, true)),
         h("div", {}, h("p", { class: "eyebrow", text: "תדריך משימה" }), h("h2", { text: m.name }))),
       h("p", { style: "font-size:18px", text: m.brief }),
       h("p", { class: "soft", text: m.questions.length + " אתגרים · טעות היא חלק מהלמידה – תמיד יש הסבר." }),
@@ -219,9 +198,13 @@
     var id = OC.qid(found.mission.id, found.index);
     OC.recordAnswer(S, id, result);
     RUN.scores.push(result.score); RUN.marks.push(result.correct);
-    if (result.correct) { RUN.streak++; sfx.good(); boost(); } else { RUN.streak = 0; sfx.bad(); }
+    var src = document.querySelector(".opt.right, .slot.ok, .choice-done, .sortbox, .match, .arcade") || fb;
+    if (result.correct) { RUN.streak++; sfx.good(); boost(); FX.particles(src, null, RUN.streak >= 5 ? 80 : 46); }
+    else { RUN.streak = 0; sfx.bad(); FX.shake(app.querySelector(".card"), 7); FX.flash("rgba(255,107,107,.5)"); }
     S.bestStreak = Math.max(S.bestStreak, RUN.streak);
-    var xp = OC.xpFor(result.score, result.correct, RUN.streak); RUN.xpGained += xp; addXp(xp);
+    var xp = OC.xpFor(result.score, result.correct, RUN.streak); RUN.xpGained += xp;
+    FX.flyXp(src, document.getElementById("hud-rank"), "+" + xp + " XP");
+    setTimeout(function () { addXp(xp); }, FX.reduced ? 0 : 850);
     OC.markDay(S); save();
     announceAwards(OC.checkAchievements(S, { streak: RUN.streak }));
     var q = found.q;
@@ -251,18 +234,19 @@
     var wrongLeft = OC.reviewList(S).length;
     screen(h("div", { class: "card stack", style: "text-align:center" },
       h("p", { class: "eyebrow", text: RUN.mode === "mission" ? "המשימה הושלמה" : "החזרה הושלמה" }),
-      res ? h("div", { class: "big-patch", text: PATCH_ICON[res.patch] }) : h("div", { class: "big-patch", text: "🔁" }),
+      res ? h("div", { class: "medal " + res.patch }, h("span", { text: PATCH_ICON[res.patch] })) : h("div", { class: "big-patch", text: "🔁" }),
       h("h2", { text: RUN.mode === "mission" ? RUN.mission.name + (res.patch === "gold" ? " – תג זהב!" : res.patch === "silver" ? " – תג כסף" : " – תג ארד") : "תיקנת טעויות" }),
       res && res.patch !== "gold" ? h("p", { class: "soft", text: "תג זהב = הכול נכון בניסיון הראשון. אפשר לחזור למשימה מתי שרוצים." }) : null,
       h("div", { class: "stats" },
-        h("div", {}, h("b", { class: "num", text: Math.round(acc * 100) + "%" }), h("span", { text: "דיוק" })),
-        h("div", {}, h("b", { class: "num", text: "+" + RUN.xpGained }), h("span", { text: "XP" })),
+        h("div", {}, h("b", { class: "num count", "data-to": Math.round(acc * 100), "data-suffix": "%", text: "0%" }), h("span", { text: "דיוק" })),
+        h("div", {}, h("b", { class: "num count", "data-to": RUN.xpGained, "data-prefix": "+", text: "+0" }), h("span", { text: "XP" })),
         h("div", {}, h("b", { class: "num", text: String(S.bestStreak) }), h("span", { text: "רצף שיא" }))),
       earned.length ? h("div", { class: "ach" }, earned.map(function (id) { var a = OC.ACHIEVEMENTS.filter(function (x) { return x.id === id; })[0]; return h("div", {}, h("div", { class: "i", text: a.icon }), h("b", { text: a.name }), h("small", { text: a.desc })); })) : null,
       h("div", { class: "row" },
         wrongLeft ? h("button", { class: "btn", onclick: function () { sfx.click(); startReview(); }, text: "🔁 חזרה על טעויות (" + wrongLeft + ")" }) : null,
         nextM ? h("button", { class: "btn primary", onclick: function () { sfx.click(); showBrief(nextM); }, text: "משימה הבאה: " + nextM.name + " ›" })
               : h("button", { class: "btn primary", onclick: function () { sfx.click(); showHome(); }, text: "לבסיס ›" }))));
+    app.querySelectorAll(".count").forEach(function (el) { FX.countUp(el, Number(el.dataset.to), el.dataset.prefix, el.dataset.suffix, 1000); });
     announceAwards(earned);
   }
 

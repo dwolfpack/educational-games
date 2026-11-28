@@ -164,3 +164,55 @@ h3 { font-size: 17px; font-weight: 700; }
   .countdown { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+/* ===== Visual upgrade: orrery, console panels, juice layers ===== */
+:root { --cyan: #5BE3FF; --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; }
+#stars { image-rendering: auto; }
+.num { font-family: var(--mono); letter-spacing: -.02em; }
+
+/* the solar-system mission map */
+.orrery { position: relative; width: 100%; height: clamp(300px, 62vw, 470px); margin: -4px 0 4px; }
+.orrery canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orrery-btn { position: absolute; border-radius: 50%; background: transparent; }
+.orrery-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; }
+
+/* console panels: thin luminous border + corner brackets */
+.card, .tile, .mission { position: relative; background: linear-gradient(160deg, rgba(30, 42, 100, .78), rgba(12, 18, 52, .82)); border: 1px solid rgba(91, 227, 255, .22); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.35); }
+.card::before, .card::after { content: ""; position: absolute; width: 18px; height: 18px; border: 2px solid var(--cyan); opacity: .7; pointer-events: none; }
+.card::before { top: -1px; inset-inline-start: -1px; border-inline-end: 0; border-bottom: 0; border-start-start-radius: var(--r); }
+.card::after { bottom: -1px; inset-inline-end: -1px; border-inline-start: 0; border-top: 0; border-end-end-radius: var(--r); }
+.eyebrow { color: var(--cyan); text-shadow: 0 0 12px rgba(91,227,255,.45); }
+h1 { background: linear-gradient(180deg, #FFFFFF, #C9D6FF 60%, #8FA2FF); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 0 22px rgba(130,150,255,.35)); }
+.hero { padding-top: 6px; }
+
+/* mission cards with drawn planets */
+.mission .planet { width: 58px; height: 58px; background: none; box-shadow: none; font-size: 0; }
+.mission::before { background: linear-gradient(var(--c), transparent); }
+.mission:hover, .mission:focus-visible { border-color: var(--c); transform: translateY(-2px); transition: transform .15s; }
+.brief-planet { width: 110px; height: 110px; flex: none; }
+
+/* answer buttons: subtle glow on hover, crisp states */
+.opt, .chip, .slot, .bin { transition: border-color .15s, background .15s, transform .12s, box-shadow .15s; }
+.opt:hover:not(:disabled), .chip:hover { box-shadow: 0 0 0 1px var(--accent), 0 0 18px rgba(255,181,71,.25); transform: translateY(-1px); }
+.opt.right { box-shadow: 0 0 22px rgba(61,220,151,.35); }
+
+/* medals with a shine sweep */
+.medal { position: relative; width: 132px; height: 132px; margin: 4px auto; border-radius: 50%; display: grid; place-items: center; overflow: hidden; animation: pop .7s cubic-bezier(.2,1.6,.4,1); }
+.medal span { font-size: 86px; line-height: 1; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+.medal.gold { background: radial-gradient(circle, rgba(255,212,71,.45), transparent 68%); }
+.medal.silver { background: radial-gradient(circle, rgba(201,211,232,.4), transparent 68%); }
+.medal.bronze { background: radial-gradient(circle, rgba(208,138,87,.4), transparent 68%); }
+.medal::after { content: ""; position: absolute; inset: -40%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%); transform: translateX(-120%); animation: shine 2.4s 0.6s ease-in-out infinite; }
+@keyframes shine { 60%, 100% { transform: translateX(120%); } }
+
+/* effect layers */
+.fx-layer { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+.fx-flash { position: fixed; inset: 0; pointer-events: none; z-index: 39; opacity: 0; }
+.fx-xp { position: fixed; left: 0; top: 0; z-index: 41; pointer-events: none; padding: 6px 12px; border-radius: 999px; font: 800 15px var(--mono); color: #1B1100; background: radial-gradient(circle at 30% 30%, #FFF1C9, var(--accent)); box-shadow: 0 0 20px rgba(255,181,71,.8); white-space: nowrap; }
+
+@media (max-width: 520px) {
+  .orrery { height: 340px; }
+  .brief-planet { width: 84px; height: 84px; }
+  .brief-planet canvas { width: 84px !important; height: 84px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .medal::after { display: none; } }
