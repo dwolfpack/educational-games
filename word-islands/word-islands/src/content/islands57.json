@@ -1,0 +1,461 @@
+[
+  {
+    "id": "animals",
+    "icon": "🐾",
+    "name": {
+      "en": "Animal Island",
+      "he": "אי החיות"
+    },
+    "creature": "🦁",
+    "words": [
+      {
+        "english": "dog",
+        "hebrew": "כלב",
+        "emoji": "🐶"
+      },
+      {
+        "english": "cat",
+        "hebrew": "חתול",
+        "emoji": "🐱"
+      },
+      {
+        "english": "fish",
+        "hebrew": "דג",
+        "emoji": "🐟"
+      },
+      {
+        "english": "bird",
+        "hebrew": "ציפור",
+        "emoji": "🐦"
+      },
+      {
+        "english": "horse",
+        "hebrew": "סוס",
+        "emoji": "🐴"
+      },
+      {
+        "english": "cow",
+        "hebrew": "פרה",
+        "emoji": "🐄"
+      },
+      {
+        "english": "duck",
+        "hebrew": "ברווז",
+        "emoji": "🦆"
+      },
+      {
+        "english": "rabbit",
+        "hebrew": "ארנב",
+        "emoji": "🐰"
+      }
+    ]
+  },
+  {
+    "id": "colors",
+    "icon": "🎨",
+    "name": {
+      "en": "Color Island",
+      "he": "אי הצבעים"
+    },
+    "creature": "🦜",
+    "words": [
+      {
+        "english": "red",
+        "hebrew": "אדום",
+        "emoji": "🔴"
+      },
+      {
+        "english": "blue",
+        "hebrew": "כחול",
+        "emoji": "🔵"
+      },
+      {
+        "english": "green",
+        "hebrew": "ירוק",
+        "emoji": "🟢"
+      },
+      {
+        "english": "yellow",
+        "hebrew": "צהוב",
+        "emoji": "🟡"
+      },
+      {
+        "english": "orange",
+        "hebrew": "כתום",
+        "emoji": "🟠"
+      },
+      {
+        "english": "purple",
+        "hebrew": "סגול",
+        "emoji": "🟣"
+      },
+      {
+        "english": "black",
+        "hebrew": "שחור",
+        "emoji": "⚫"
+      },
+      {
+        "english": "white",
+        "hebrew": "לבן",
+        "emoji": "⚪"
+      }
+    ]
+  },
+  {
+    "id": "food",
+    "icon": "🍎",
+    "name": {
+      "en": "Food Island",
+      "he": "אי האוכל"
+    },
+    "creature": "🐸",
+    "words": [
+      {
+        "english": "apple",
+        "hebrew": "תפוח",
+        "emoji": "🍎"
+      },
+      {
+        "english": "banana",
+        "hebrew": "בננה",
+        "emoji": "🍌"
+      },
+      {
+        "english": "bread",
+        "hebrew": "לחם",
+        "emoji": "🍞"
+      },
+      {
+        "english": "milk",
+        "hebrew": "חלב",
+        "emoji": "🥛"
+      },
+      {
+        "english": "egg",
+        "hebrew": "ביצה",
+        "emoji": "🥚"
+      },
+      {
+        "english": "cheese",
+        "hebrew": "גבינה",
+        "emoji": "🧀"
+      },
+      {
+        "english": "pizza",
+        "hebrew": "פיצה",
+        "emoji": "🍕"
+      },
+      {
+        "english": "cake",
+        "hebrew": "עוגה",
+        "emoji": "🍰"
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "icon": "🏠",
+    "name": {
+      "en": "Home Island",
+      "he": "אי הבית"
+    },
+    "creature": "🐢",
+    "words": [
+      {
+        "english": "bed",
+        "hebrew": "מיטה",
+        "emoji": "🛏️"
+      },
+      {
+        "english": "chair",
+        "hebrew": "כיסא",
+        "emoji": "🪑"
+      },
+      {
+        "english": "sofa",
+        "hebrew": "ספה",
+        "emoji": "🛋️"
+      },
+      {
+        "english": "door",
+        "hebrew": "דלת",
+        "emoji": "🚪"
+      },
+      {
+        "english": "window",
+        "hebrew": "חלון",
+        "emoji": "🪟"
+      },
+      {
+        "english": "key",
+        "hebrew": "מפתח",
+        "emoji": "🔑"
+      },
+      {
+        "english": "lamp",
+        "hebrew": "מנורה",
+        "emoji": "💡"
+      },
+      {
+        "english": "clock",
+        "hebrew": "שעון",
+        "emoji": "🕐"
+      }
+    ]
+  },
+  {
+    "id": "body",
+    "icon": "🙂",
+    "name": {
+      "en": "Body Island",
+      "he": "אי הגוף"
+    },
+    "creature": "🦉",
+    "words": [
+      {
+        "english": "eye",
+        "hebrew": "עין",
+        "emoji": "👁️"
+      },
+      {
+        "english": "ear",
+        "hebrew": "אוזן",
+        "emoji": "👂"
+      },
+      {
+        "english": "nose",
+        "hebrew": "אף",
+        "emoji": "👃"
+      },
+      {
+        "english": "mouth",
+        "hebrew": "פה",
+        "emoji": "👄"
+      },
+      {
+        "english": "hand",
+        "hebrew": "יד",
+        "emoji": "✋"
+      },
+      {
+        "english": "foot",
+        "hebrew": "כף רגל",
+        "emoji": "🦶"
+      },
+      {
+        "english": "tooth",
+        "hebrew": "שן",
+        "emoji": "🦷"
+      },
+      {
+        "english": "tongue",
+        "hebrew": "לשון",
+        "emoji": "👅"
+      }
+    ]
+  },
+  {
+    "id": "clothes",
+    "icon": "👕",
+    "name": {
+      "en": "Clothes Island",
+      "he": "אי הבגדים"
+    },
+    "creature": "🐬",
+    "words": [
+      {
+        "english": "shirt",
+        "hebrew": "חולצה",
+        "emoji": "👕"
+      },
+      {
+        "english": "pants",
+        "hebrew": "מכנסיים",
+        "emoji": "👖"
+      },
+      {
+        "english": "dress",
+        "hebrew": "שמלה",
+        "emoji": "👗"
+      },
+      {
+        "english": "shoes",
+        "hebrew": "נעליים",
+        "emoji": "👟"
+      },
+      {
+        "english": "hat",
+        "hebrew": "כובע",
+        "emoji": "🧢"
+      },
+      {
+        "english": "socks",
+        "hebrew": "גרביים",
+        "emoji": "🧦"
+      },
+      {
+        "english": "coat",
+        "hebrew": "מעיל",
+        "emoji": "🧥"
+      },
+      {
+        "english": "scarf",
+        "hebrew": "צעיף",
+        "emoji": "🧣"
+      }
+    ]
+  },
+  {
+    "id": "numbers",
+    "icon": "🔢",
+    "name": {
+      "en": "Number Island",
+      "he": "אי המספרים"
+    },
+    "creature": "🦔",
+    "words": [
+      {
+        "english": "one",
+        "hebrew": "אחת",
+        "emoji": "1️⃣"
+      },
+      {
+        "english": "two",
+        "hebrew": "שתיים",
+        "emoji": "2️⃣"
+      },
+      {
+        "english": "three",
+        "hebrew": "שלוש",
+        "emoji": "3️⃣"
+      },
+      {
+        "english": "four",
+        "hebrew": "ארבע",
+        "emoji": "4️⃣"
+      },
+      {
+        "english": "five",
+        "hebrew": "חמש",
+        "emoji": "5️⃣"
+      },
+      {
+        "english": "six",
+        "hebrew": "שש",
+        "emoji": "6️⃣"
+      },
+      {
+        "english": "seven",
+        "hebrew": "שבע",
+        "emoji": "7️⃣"
+      },
+      {
+        "english": "eight",
+        "hebrew": "שמונה",
+        "emoji": "8️⃣"
+      }
+    ]
+  },
+  {
+    "id": "weather",
+    "icon": "🌦️",
+    "name": {
+      "en": "Weather Island",
+      "he": "אי מזג האוויר"
+    },
+    "creature": "🐨",
+    "words": [
+      {
+        "english": "sun",
+        "hebrew": "שמש",
+        "emoji": "☀️"
+      },
+      {
+        "english": "rain",
+        "hebrew": "גשם",
+        "emoji": "🌧️"
+      },
+      {
+        "english": "cloud",
+        "hebrew": "ענן",
+        "emoji": "☁️"
+      },
+      {
+        "english": "wind",
+        "hebrew": "רוח",
+        "emoji": "🌬️"
+      },
+      {
+        "english": "snow",
+        "hebrew": "שלג",
+        "emoji": "❄️"
+      },
+      {
+        "english": "storm",
+        "hebrew": "סערה",
+        "emoji": "⛈️"
+      },
+      {
+        "english": "fog",
+        "hebrew": "ערפל",
+        "emoji": "🌫️"
+      },
+      {
+        "english": "ice",
+        "hebrew": "קרח",
+        "emoji": "🧊"
+      }
+    ]
+  },
+  {
+    "id": "family",
+    "icon": "👨‍👩‍👧‍👦",
+    "name": {
+      "en": "Family Island",
+      "he": "אי המשפחה"
+    },
+    "creature": "🦭",
+    "words": [
+      {
+        "english": "mom",
+        "hebrew": "אמא",
+        "emoji": "👩"
+      },
+      {
+        "english": "dad",
+        "hebrew": "אבא",
+        "emoji": "👨"
+      },
+      {
+        "english": "sister",
+        "hebrew": "אחות",
+        "emoji": "👧"
+      },
+      {
+        "english": "brother",
+        "hebrew": "אח",
+        "emoji": "👦"
+      },
+      {
+        "english": "baby",
+        "hebrew": "תינוק",
+        "emoji": "👶"
+      },
+      {
+        "english": "grandma",
+        "hebrew": "סבתא",
+        "emoji": "👵"
+      },
+      {
+        "english": "grandpa",
+        "hebrew": "סבא",
+        "emoji": "👴"
+      },
+      {
+        "english": "friend",
+        "hebrew": "חבר",
+        "emoji": "🧑‍🤝‍🧑"
+      }
+    ]
+  }
+]
