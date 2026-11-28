@@ -28,6 +28,8 @@ jobs:
         run: node games/orbit-command/tests/sim.js
       - name: Check Candles of Letters content
         run: node games/letter-candles/tests/sim.js
+      - name: Check Wolfpack Silk Road rules
+        run: node wolfpack-silk-road/scripts/test-logic.js
       # The two Vite apps are built; everything else is plain static files.
       - name: Build geo-game-il
         working-directory: geo-game-il
@@ -38,7 +40,8 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html kit trophies geo-kids games math-kingdom workshop _site/
+          cp -r index.html kit trophies geo-kids games math-kingdom workshop wolfpack-silk-road _site/
+          rm -rf _site/wolfpack-silk-road/dist _site/wolfpack-silk-road/scripts _site/wolfpack-silk-road/SETUP.md _site/wolfpack-silk-road/CNAME
           mkdir -p _site/geo-game-il _site/word-islands
           cp -r geo-game-il/dist/. _site/geo-game-il/
           cp -r word-islands/dist/. _site/word-islands/
