@@ -28,6 +28,8 @@ jobs:
         run: node games/orbit-command/tests/sim.js
       - name: Check Candles of Letters content
         run: node games/letter-candles/tests/sim.js
+      - name: Pirate Trader economy simulations
+        run: node games/pirate-trader/tests/sim.js
       # The two Vite apps are built; everything else is plain static files.
       - name: Build geo-game-il
         working-directory: geo-game-il

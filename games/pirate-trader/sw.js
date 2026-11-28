@@ -1,6 +1,6 @@
 /* Pirate Trader service worker — network-first, with an offline copy of the game's files.
  * Bump VERSION whenever any cached file changes so old caches are dropped. */
-var VERSION = "pirate-trader-v2";
+var VERSION = "pirate-trader-v10";
 var FILES = [
   "./",
   "./index.html",
