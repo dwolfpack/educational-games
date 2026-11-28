@@ -55,6 +55,8 @@
   .card p { color: var(--ink-soft); font-size: .92rem; margin-top: 2px; }
   .card .tag { display: inline-block; margin-top: 6px; font-size: .78rem; font-weight: 700; color: var(--ink-soft); }
   footer { text-align: center; color: var(--ink-soft); font-size: .85rem; margin-top: 24px; }
+  .shop { text-align: center; margin-top: 14px; }
+  .shop a { color: var(--ink); font-weight: 800; }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
 </head>
@@ -70,6 +72,7 @@
   </header>
   <main class="grid" id="grid"></main>
   <footer id="footer">בלי פרסומות, בלי קניות, בלי מעקב. ההתקדמות נשמרת רק במכשיר שלכם.</footer>
+  <p class="shop" id="shop"></p>
 </div>
 <script>
   // Hub for the trading games. Each game lives in its own folder and merges
@@ -96,9 +99,11 @@
   ];
   var TEXT = {
     he: { title: "משחקי מסחר 💰", subtitle: "קונים בזול, מוכרים ביוקר — ולומדים על העולם!", back: "כל המשחקים",
-          other: "English", footer: "בלי פרסומות, בלי קניות, בלי מעקב. ההתקדמות נשמרת רק במכשיר שלכם.", play: "▶ לשחק" },
+          other: "English", footer: "בלי פרסומות ובלי מעקב. המשחקים ברשימה הזו בחינם. דרך המשי של Wolfpack היא משחק נפרד בתשלום.", play: "▶ לשחק",
+          shop: "המשחק באנגלית: Wolfpack Silk Road (5 דולר פעם אחת)" },
     en: { title: "Trading Games 💰", subtitle: "Buy low, sell high — and learn about the world!", back: "All games",
-          other: "עברית", footer: "No ads, no purchases, no tracking. Progress is saved only on your device.", play: "▶ Play" }
+          other: "עברית", footer: "No ads and no tracking. The games in this list are free. Wolfpack Silk Road is a separate paid game.", play: "▶ Play",
+          shop: "The English game: Wolfpack Silk Road ($5 once)" }
   };
   function getLang() {
     try { return localStorage.getItem("geo-lang") === "en" ? "en" : "he"; } catch (e) { return "he"; }
@@ -128,6 +133,12 @@
       a.querySelector(".tag").textContent = T.play;
       grid.appendChild(a);
     });
+    var shop = document.getElementById("shop");
+    shop.replaceChildren();
+    var link = document.createElement("a");
+    link.href = "../wolfpack-silk-road/";
+    link.textContent = T.shop;
+    shop.appendChild(link);
   }
   function toggleLang() {
     lang = lang === "he" ? "en" : "he";

@@ -10,6 +10,7 @@ The hub at the site root (`index.html`) links to every game, in Hebrew and Engli
 | `math-kingdom/` | ממלכת המספרים והצורות · 18 maths & geometry games | static |
 | `word-islands/` | Word Islands · English vocabulary, ages 5–10 | Vite + React |
 | `games/` | Trading games (Pirate Trader, Merchant Caravan, Lemonade Empire, Island Shop, Kids Market) and Sky Rescue (3D) | static, offline PWAs |
+| `wolfpack-silk-road/` | Wolfpack Silk Road, English paid edition of Merchant Caravan ($5, demo on the site) | static |
 | `workshop/` | Games made with Game Workshop (the Claude artifact) | single HTML files |
 
 `geo-game-il`, `word-islands` and `math-kingdom` were imported from their own repos with

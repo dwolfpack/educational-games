@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-label="Howling wolf">
+  <defs>
+    <linearGradient id="fur" x1="40" y1="260" x2="200" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2A1048"/>
+      <stop offset="0.55" stop-color="#54207E"/>
+      <stop offset="1" stop-color="#8E58BA"/>
+    </linearGradient>
+  </defs>
+  <!-- One howling head: ear, snout up, three neck tufts, pointed chest. -->
+  <path fill="url(#fur)" d="
+    M168 34
+    C150 46 136 58 128 70
+    L118 28
+    L96 18
+    L104 64
+    C86 72 74 86 72 104
+    L48 116
+    L78 126
+    L46 148
+    L82 154
+    L58 182
+    L92 176
+    L86 214
+    L118 248
+    L132 206
+    L128 176
+    L152 162
+    L142 136
+    L168 124
+    C184 112 196 92 188 72
+    C184 58 176 46 168 34
+    Z"/>
+  <ellipse cx="124" cy="86" rx="8" ry="9" fill="#F6F1FB"/>
+  <circle cx="126" cy="88" r="4" fill="#2A1048"/>
+  <path fill="#2A1048" d="M156 62 L176 52 L168 74 Z"/>
+</svg>

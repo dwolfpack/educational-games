@@ -1,0 +1,88 @@
+@font-face {
+  font-family: "Nunito";
+  src: url("../assets/fonts/Nunito.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #241433;
+  --ink-soft: #5C4A6E;
+  --wolf: #3C1866;
+  --wolf-mid: #5B2A86;
+  --wolf-bright: #7C4DAB;
+  --lilac: #E9DFF5;
+  --mist: #F6F1FB;
+  --line: #E4D7F2;
+  --white: #FFFCFA;
+  --cream: #FFF8EF;
+  --sand: #F3D7A4;
+  --sand-deep: #E2B56A;
+  --sun: #F5B942;
+  --gold: #C4840E;
+  --oasis: #146B52;
+  --oasis-soft: #E5F6F1;
+  --coral: #8E2E14;
+  --coral-soft: #FDE8E4;
+  --paper: #FFFCF8;
+  --shadow: 0 12px 32px rgba(43, 18, 72, 0.1);
+  --radius: 22px;
+  --font: "Nunito", "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
+  --max: 1080px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--mist);
+  font-size: 18px;
+  line-height: 1.45;
+}
+img { max-width: 100%; height: auto; }
+button, a { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.skip {
+  position: absolute; left: 12px; top: -40px; background: var(--wolf); color: white;
+  padding: 8px 12px; border-radius: 10px; z-index: 80;
+}
+.skip:focus { top: 12px; }
+
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;
+}
+.brand img { width: 48px; height: 56px; display: block; }
+.brand strong {
+  display: block; letter-spacing: 0.12em; font-size: 15px; font-weight: 800; color: var(--wolf);
+}
+.brand small {
+  display: block; letter-spacing: 0.22em; font-size: 11px; font-weight: 800; color: var(--wolf-mid);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 18px; border-radius: 16px;
+  border: 2px solid transparent; font-weight: 800; font-size: 17px;
+  text-decoration: none; cursor: pointer; color: var(--ink); background: white;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--wolf); color: white; }
+.btn-primary:hover { background: #4C207C; }
+.btn-ghost { background: white; border-color: var(--line); color: var(--wolf); }
+.btn-good { background: var(--oasis); color: white; }
+.btn-warm { background: var(--sun); color: var(--ink); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-contrast: more) {
+  .btn, .card, .good { border-width: 3px; }
+}

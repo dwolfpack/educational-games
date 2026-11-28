@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1FB">
+<meta name="description" content="Wolfpack Silk Road: buy low, travel with camels, and see what profit is left after the trip.">
+<title>Wolfpack Silk Road</title>
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game">
+<a class="skip" href="#main">Skip to the bazaar</a>
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <img src="assets/logo-mark.svg" alt="" width="36" height="42">
+    <span><strong>WOLFPACK</strong><small>RUN TOGETHER</small></span>
+  </a>
+  <span class="pill" id="edition-badge">Free round</span>
+  <div class="spacer"></div>
+  <div class="wallet" id="wallet" aria-live="polite">🪙 0</div>
+  <button class="icon-btn" id="btn-sound" type="button" aria-label="Sound is on. Turn sound off.">🔊</button>
+  <a class="text-link" href="how-to-play.html">How to play</a>
+</header>
+
+<main id="main" class="layout">
+  <p class="coach" id="coach" aria-live="polite"></p>
+  <div class="banner" id="banner" hidden></div>
+
+  <section id="view-city">
+    <div class="scene" aria-hidden="true">
+      <span class="star" style="left:18%;top:22px"></span>
+      <span class="star" style="left:30%;top:40px"></span>
+      <span class="star" style="left:62%;top:26px"></span>
+      <span class="sun"></span>
+      <div class="dune a"></div>
+      <div class="dune b"></div>
+      <div class="city-emoji" id="scene-icon">🕌</div>
+      <div class="camels" id="scene-camels"></div>
+    </div>
+
+    <section class="card">
+      <div class="city-head">
+        <span class="flag" id="city-flag" aria-hidden="true"></span>
+        <div>
+          <h1 id="city-name">City</h1>
+          <p class="sub" id="city-sub"></p>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip" id="day-chip"></span>
+        <span class="chip" id="load-chip"></span>
+        <span class="chip" id="team-chip"></span>
+        <span class="chip" id="stamp-chip"></span>
+      </div>
+      <div class="track">
+        <div class="track-label"><span id="rank-label"></span><span id="goal-label"></span></div>
+        <div class="bar" id="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="goal-fill"></span></div>
+        <div class="ranks" id="ranks" hidden></div>
+      </div>
+    </section>
+
+    <section class="card market">
+      <div class="market-head">
+        <h2 id="market-title">Bazaar</h2>
+        <div class="qty" role="group" aria-label="How many to trade" id="qty-group">
+          <button type="button" data-qty="1" aria-pressed="true">×1</button>
+          <button type="button" data-qty="5">×5</button>
+          <button type="button" data-qty="max">Max</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="tag tag-cheap">Cheap: this city makes it</span>
+        <span class="tag tag-wanted">Wanted: this city pays more</span>
+        <span class="tag tag-order">Order: a merchant asked for it</span>
+      </div>
+      <p class="meta">The button shows the real total. Buying or selling a lot moves the price a little.</p>
+      <div id="goods"></div>
+    </section>
+
+    <section class="card order" id="order"></section>
+
+    <section class="card journal" id="journal"></section>
+  </section>
+
+  <section id="view-map" hidden>
+    <section class="card map-card">
+      <h2>The Silk Road</h2>
+      <p class="hint" id="map-hint"></p>
+      <div id="map"></div>
+    </section>
+    <div class="dests" id="dests"></div>
+  </section>
+</main>
+
+<nav class="dock" id="dock" aria-label="Actions">
+  <button class="btn btn-ghost" id="btn-job" type="button">🧺 Work</button>
+  <button class="btn btn-warm" id="btn-team" type="button">🐪 Caravan</button>
+  <button class="btn btn-primary" id="btn-map" type="button">🗺️ Travel</button>
+</nav>
+<nav class="dock map-dock" id="map-dock" hidden aria-label="Travel">
+  <button class="btn btn-ghost" id="btn-back" type="button">Back to the bazaar</button>
+  <button class="btn btn-primary" id="btn-go" type="button" disabled>Pick a city</button>
+</nav>
+
+<div id="modal-root" hidden></div>
+<div class="trek" id="trek" hidden>
+  <div>
+    <h2 id="trek-title">On the road</h2>
+    <p class="trek-days" id="trek-days"></p>
+    <div class="trek-camels" id="trek-camels" aria-hidden="true"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:16px">Wolfpack Silk Road needs JavaScript. It still runs from a file on your computer, with no account.</p></noscript>
+<script src="product.config.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/edition.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
