@@ -3,119 +3,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E4EFEE">
+<meta name="theme-color" content="#BFE6F5">
 <title>משחקים לומדים</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎒%3C/text%3E%3C/svg%3E">
 <style>
+  /* A sunny archipelago: each subject is an island in the sea. */
   :root {
-    --bg: #E4EFEE; --card: #FFFCF3; --ink: #1E2C2A; --ink-soft: #5B6D69;
-    --coral: #D6553B; --sky: #2E7D96; --leaf: #4C9166; --sun: #E0A83E; --berry: #A6567D;
-    --line: #D7E3DE; --radius: 20px; --shadow: 0 4px 14px rgba(20,35,33,.09);
-    --font: "Heebo", "Rubik", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --sky: #BFE6F5; --sea: #4FB3D9; --sea-2: #2E8DBF; --card: #FFFDF6; --ink: #1E2C2A; --ink-soft: #586B67;
+    --coral: #E8663D; --leaf: #3E9B61; --line: #DCE6E2; --r: 22px; --shadow: 0 6px 18px rgba(20,50,60,.12);
+    --font: "Rubik", "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: var(--font); color: var(--ink); min-height: 100vh; background-color: var(--bg);
-    background-image: radial-gradient(circle at 1px 1px, rgba(30,44,42,.07) 1px, transparent 0); background-size: 22px 22px;
-  }
-  .wrap { max-width: 980px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
-  h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.1; }
-  .sub { color: var(--ink-soft); font-size: 18px; margin-top: 6px; }
-  .lang { min-height: 48px; min-width: 48px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); font: inherit; font-weight: 700; cursor: pointer; }
-  h2 { font-size: 22px; margin: 28px 0 12px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
-  h2 small { font-size: 15px; font-weight: 400; color: var(--ink-soft); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-  a.card { display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); min-height: 88px; transition: transform .12s, border-color .12s; }
-  a.card:hover, a.card:focus-visible { transform: translateY(-2px); border-color: var(--c, var(--sky)); outline: none; }
-  .icon { font-size: 40px; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 16px; background: color-mix(in srgb, var(--c, var(--sky)) 16%, white); flex: none; }
+  body { font-family: var(--font); color: var(--ink); min-height: 100vh; background: linear-gradient(var(--sky), #E6F5F8 340px, #F3F8F4 900px); overflow-x: hidden; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 18px; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 10px; }
+  [hidden] { display: none !important; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -.01em; }
+  h1 .bag { display: inline-block; animation: wave 2.6s ease-in-out infinite; transform-origin: 70% 80%; }
+  @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(14deg); } 80% { transform: rotate(-8deg); } }
+  .sub { color: var(--ink-soft); font-size: 17px; margin-top: 4px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 999px; background: var(--card); border: 2px solid var(--line); font-weight: 700; text-decoration: none; color: var(--ink); }
+  .me { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .me .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; background: #fff; box-shadow: 0 0 0 3px var(--c, var(--line)); }
+
+  .welcome { background: var(--card); border-radius: 28px; box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; }
+  .welcome h2 { font-size: 26px; }
+  .players { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .player { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 14px; min-width: 112px; border-radius: 22px; border: 2px solid var(--line); background: #fff; transition: transform .15s; animation: rise .5s both cubic-bezier(.2,1.3,.4,1); }
+  .player:hover { transform: translateY(-3px); border-color: var(--c); }
+  .player .av { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; font-size: 40px; background: #F6F1E3; box-shadow: 0 0 0 3px var(--c, transparent); }
+  .player.add .av { background: #EEF6F3; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+
+  .map { position: relative; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow); background: radial-gradient(120% 90% at 50% 0%, #7FD0EC, var(--sea) 55%, var(--sea-2)); aspect-ratio: 1000 / 420; min-height: 280px; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wave-line { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 2; stroke-dasharray: 8 10; animation: drift 14s linear infinite; }
+  @keyframes drift { to { stroke-dashoffset: -180; } }
+  .cloud { fill: rgba(255,255,255,.85); animation: cloud 40s linear infinite; }
+  .cloud.b { animation-duration: 55s; animation-delay: -20s; opacity: .7; }
+  @keyframes cloud { from { transform: translateX(-200px); } to { transform: translateX(1100px); } }
+  .island { cursor: pointer; transform-box: fill-box; transform-origin: center; animation: bob 5s ease-in-out infinite; outline: none; }
+  .island:nth-of-type(2n) { animation-delay: -1.6s; } .island:nth-of-type(3n) { animation-delay: -3.1s; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .island:hover .land, .island:focus-visible .land { filter: brightness(1.08) drop-shadow(0 0 10px rgba(255,255,255,.9)); }
+  .island text { font-family: var(--font); pointer-events: none; }
+  .island .lbl { font-size: 19px; font-weight: 800; fill: #1E2C2A; paint-order: stroke; stroke: rgba(255,255,255,.92); stroke-width: 5px; stroke-linejoin: round; }
+  .island .em { font-size: 40px; }
+  .boat { animation: sail 26s ease-in-out infinite alternate; }
+  @keyframes sail { to { transform: translateX(380px); } }
+
+  h2.sec { font-size: 22px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; scroll-margin-top: 16px; }
+  h2.sec small { font-size: 15px; font-weight: 400; color: var(--ink-soft); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 14px; }
+  a.card { position: relative; display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit; background: var(--card); border: 2px solid var(--line); border-radius: var(--r); padding: 14px 16px; box-shadow: var(--shadow); min-height: 92px; transition: transform .15s, border-color .15s, box-shadow .15s; animation: rise .5s both cubic-bezier(.2,1.2,.4,1); }
+  a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: var(--c, var(--sea)); box-shadow: 0 10px 24px rgba(20,50,60,.16); outline: none; }
+  .icon { font-size: 40px; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 18px; background: color-mix(in srgb, var(--c, var(--sea)) 18%, white); flex: none; transition: transform .2s; }
+  a.card:hover .icon { transform: rotate(-8deg) scale(1.08); }
   .card b { display: block; font-size: 18px; line-height: 1.2; }
-  .card span.d { color: var(--ink-soft); font-size: 14px; line-height: 1.35; display: block; margin-top: 3px; }
-  .empty { color: var(--ink-soft); font-size: 15px; padding: 14px 16px; border: 2px dashed var(--line); border-radius: var(--radius); }
-  footer { margin-top: 36px; color: var(--ink-soft); font-size: 14px; }
-  @media (prefers-reduced-motion: reduce) { a.card { transition: none; } }
+  .card .d { color: var(--ink-soft); font-size: 14px; line-height: 1.35; display: block; margin-top: 3px; }
+  .card .mins { position: absolute; top: 8px; inset-inline-end: 10px; font-size: 12px; font-weight: 700; color: var(--leaf); background: #E8F5EC; padding: 2px 8px; border-radius: 999px; }
+  .card .new { position: absolute; top: -8px; inset-inline-end: 12px; font-size: 12px; font-weight: 800; color: #fff; background: var(--coral); padding: 2px 9px; border-radius: 999px; transform: rotate(4deg); }
+  .empty { color: var(--ink-soft); font-size: 15px; padding: 14px 16px; border: 2px dashed var(--line); border-radius: var(--r); }
+  .world { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+
+  .week { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .stat { text-align: center; padding: 8px; border-radius: 16px; background: #F4F8F6; }
+  .stat b { display: block; font-size: 28px; font-weight: 800; }
+  .stat span { font-size: 13px; color: var(--ink-soft); }
+  .stat a { color: inherit; text-decoration: none; display: block; }
+  footer { color: var(--ink-soft); font-size: 14px; text-align: center; }
+  @media (max-width: 640px) { .week { grid-template-columns: repeat(2, 1fr); } .map { aspect-ratio: auto; height: 300px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1 data-he="משחקים לומדים 🎒" data-en="Learning Games 🎒"></h1>
-      <p class="sub" data-he="גיאוגרפיה, חשבון, אנגלית וכסף – בלי פרסומות ובלי רכישות." data-en="Geography, maths, English and money – no ads, no purchases."></p>
+      <h1><span class="bag" aria-hidden="true">🎒</span> <span data-he="משחקים לומדים" data-en="Learning Games"></span></h1>
+      <p class="sub" data-he="גיאוגרפיה, חשבון, קריאה, מדע וכסף – בלי פרסומות ובלי רכישות." data-en="Geography, maths, reading, science and money – no ads, no purchases."></p>
     </div>
-    <button class="lang" id="lang" type="button">English</button>
+    <div class="me" id="me"></div>
   </header>
 
-  <h2><span data-he="🎯 הכנה למבחנים" data-en="🎯 Test prep"></span> <small data-he="לפי החומר של בית הספר" data-en="from the school's own syllabus"></small></h2>
-  <div class="grid">
-    <a class="card" href="games/orbit-command/" style="--c: #6B5BD6"><span class="icon">🚀</span><span><b data-he="פיקוד המסלול" data-en="Orbit Command"></b><span class="d" data-he="היקום ומערכת השמש · כיתה ח׳" data-en="The universe and solar system · grade 8"></span></span></a>
-  </div>
+  <section class="welcome" id="welcome" hidden>
+    <h2 data-he="👋 מי משחק היום?" data-en="👋 Who's playing today?"></h2>
+    <div class="players" id="players"></div>
+    <p class="sub" data-he="כל ילד בוחר דמות, ואפשר להוסיף קוד סודי. הפרסים נשמרים לכל ילד בנפרד." data-en="Each kid picks a character and can add a secret code. Awards are kept per kid."></p>
+  </section>
 
-  <h2><span data-he="🕎 קריאה לכיתה א׳" data-en="🕎 Reading · grade 1"></span></h2>
-  <div class="grid">
-    <a class="card" href="games/letter-candles/" style="--c: #E0A83E"><span class="icon">🕎</span><span><b data-he="נרות האותיות" data-en="Candles of Letters"></b><span class="d" data-he="קוראים הברות עם ניקוד ומדליקים חנוכייה" data-en="Read syllables with nikkud, light the hanukkiah"></span></span></a>
-  </div>
+  <section class="week" id="week" hidden></section>
 
-  <h2><span data-he="🌍 גיאוגרפיה" data-en="🌍 Geography"></span></h2>
-  <div class="grid">
-    <a class="card" href="geo-kids/" style="--c: var(--sky)"><span class="icon">🧭</span><span><b data-he="מסע סביב העולם" data-en="Around the World"></b><span class="d" data-he="מדינות, בירות ודגלים מכל העולם" data-en="Countries, capitals and flags"></span></span></a>
-    <a class="card" href="geo-game-il/" style="--c: var(--leaf)"><span class="icon">🗺️</span><span><b data-he="המפה של ישראל" data-en="Map of Israel"></b><span class="d" data-he="גוררים ערים, ימים והרים למקום הנכון במפה" data-en="Drag cities, seas and mountains onto the map"></span></span></a>
-  </div>
+  <div class="map" id="map"></div>
 
-  <h2><span data-he="🔢 חשבון ושפה" data-en="🔢 Maths & language"></span></h2>
-  <div class="grid">
-    <a class="card" href="math-kingdom/" style="--c: var(--berry)"><span class="icon">👑</span><span><b data-he="ממלכת המספרים והצורות" data-en="Kingdom of Numbers & Shapes"></b><span class="d" data-he="18 משחקי חשבון וגאומטריה לכיתה א׳ ולכיתה ה׳" data-en="18 maths and geometry games, grades 1 and 5"></span></span></a>
-    <a class="card" href="word-islands/" style="--c: var(--sun)"><span class="icon">🏝️</span><span><b data-he="איי המילים" data-en="Word Islands"></b><span class="d" data-he="אוצר מילים באנגלית לגילאי 5–10" data-en="English vocabulary for ages 5–10"></span></span></a>
-  </div>
+  <section id="for-you" class="world" hidden>
+    <h2 class="sec"><span data-he="⭐ במיוחד בשבילך" data-en="⭐ Picked for you"></span> <small id="for-you-sub"></small></h2>
+    <div class="grid" id="for-you-grid"></div>
+  </section>
 
-  <h2><span data-he="💰 כסף ומסחר" data-en="💰 Money & trading"></span> <small data-he="קונים בזול, מוכרים ביוקר" data-en="buy low, sell high"></small></h2>
-  <div class="grid">
-    <a class="card" href="games/pirate-trader/" style="--c: var(--sky)"><span class="icon">🏴‍☠️</span><span><b data-he="סוחר הים" data-en="Pirate Trader"></b><span class="d" data-he="נמלים ובירות מסביב לעולם" data-en="World ports and capitals"></span></span></a>
-    <a class="card" href="games/merchant-caravan/" style="--c: var(--sun)"><span class="icon">🐫</span><span><b data-he="שיירת הסוחרים" data-en="Merchant Caravan"></b><span class="d" data-he="תכנון מסלולים וחוזים" data-en="Route planning and contracts"></span></span></a>
-    <a class="card" href="games/lemonade-empire/" style="--c: var(--leaf)"><span class="icon">🍋</span><span><b data-he="אימפריית הלימונדה" data-en="Lemonade Empire"></b><span class="d" data-he="מחיר, ביקוש ורווח" data-en="Price, demand and profit"></span></span></a>
-    <a class="card" href="games/island-shop/" style="--c: var(--coral)"><span class="icon">🏝️</span><span><b data-he="החנות באי" data-en="Island Shop"></b><span class="d" data-he="מלאי, שכירות ולקוחות" data-en="Stock, rent and customers"></span></span></a>
-    <a class="card" href="games/kids-market/" style="--c: var(--berry)"><span class="icon">📈</span><span><b data-he="שוק הילדים" data-en="Kids Market"></b><span class="d" data-he="פיזור, עמלות וסבלנות" data-en="Diversifying, fees and patience"></span></span></a>
-  </div>
+  <div id="sections"></div>
 
-  <h2><span data-he="🚁 הרפתקה" data-en="🚁 Adventure"></span></h2>
-  <div class="grid">
-    <a class="card" href="games/sky-rescue/" style="--c: var(--coral)"><span class="icon">🚁</span><span><b data-he="מסוק ההצלה" data-en="Sky Rescue"></b><span class="d" data-he="טיסת מסוק בתלת־ממד" data-en="3D helicopter flying"></span></span></a>
-  </div>
-
-  <h2><span data-he="🛠️ נוצרו בסדנה" data-en="🛠️ Made in the Workshop"></span></h2>
-  <div class="grid" id="workshop"><p class="empty" data-he="משחקים חדשים מהסדנה יופיעו כאן." data-en="New games from the Workshop show up here."></p></div>
-
-  <footer data-he="בלי חשבונות, בלי מעקב ובלי פרסומות." data-en="No accounts, no tracking, no ads."></footer>
+  <footer data-he="בלי פרסומות ובלי רכישות. השחקנים והפרסים נשמרים רק במכשיר הזה." data-en="No ads and no purchases. Players and awards stay on this device."></footer>
 </div>
+
+<script src="kit/edu-kit.js"></script>
 <script>
-  let lang = "he";
+(function () {
+  var WORLDS = [
+    { id: "space", he: "חלל ומדע", en: "Space & science", em: "🚀", land: "#C8B8F0", x: 150, y: 120 },
+    { id: "reading", he: "קריאה ושפה", en: "Reading", em: "📚", land: "#F3D27A", x: 430, y: 95 },
+    { id: "numbers", he: "חשבון", en: "Maths", em: "🔢", land: "#F2A9C4", x: 710, y: 130 },
+    { id: "earth", he: "גיאוגרפיה", en: "Geography", em: "🌍", land: "#9ED79A", x: 250, y: 290 },
+    { id: "money", he: "כסף ומסחר", en: "Money", em: "💰", land: "#F6C48F", x: 560, y: 300 },
+    { id: "sky", he: "הרפתקה", en: "Adventure", em: "🚁", land: "#9FD8E8", x: 850, y: 300 },
+    { id: "workshop", he: "הסדנה", en: "Workshop", em: "🛠️", land: "#E2D6C2", x: 900, y: 80 }
+  ];
+  // g: the grades each game fits (0 = kindergarten … 9)
+  var GAMES = [
+    { href: "games/orbit-command/", game: "orbit-command", world: "space", em: "🚀", c: "#6B5BD6", he: "פיקוד המסלול", en: "Orbit Command", dhe: "היקום ומערכת השמש · הכנה למבחן", den: "Universe & solar system · test prep", g: [7, 9], isNew: true },
+    { href: "games/letter-candles/", game: "letter-candles", world: "reading", em: "🕎", c: "#E0A83E", he: "נרות האותיות", en: "Candles of Letters", dhe: "קוראים עם ניקוד ומדליקים חנוכייה", den: "Read with nikkud, light the hanukkiah", g: [0, 2], isNew: true },
+    { href: "word-islands/", game: "word-islands", world: "reading", em: "🏝️", c: "#F4B63A", he: "איי המילים", en: "Word Islands", dhe: "אוצר מילים באנגלית", den: "English vocabulary", g: [0, 5] },
+    { href: "math-kingdom/", game: "math-kingdom", world: "numbers", em: "👑", c: "#A6567D", he: "ממלכת המספרים והצורות", en: "Kingdom of Numbers & Shapes", dhe: "18 משחקי חשבון וגאומטריה", den: "18 maths and geometry games", g: [1, 6] },
+    { href: "geo-kids/", game: "geo-kids", world: "earth", em: "🧭", c: "#2E7D96", he: "מסע סביב העולם", en: "Around the World", dhe: "מדינות, בירות ודגלים", den: "Countries, capitals and flags", g: [3, 9] },
+    { href: "geo-game-il/", game: "geo-game-il", world: "earth", em: "🗺️", c: "#3E9B61", he: "המפה של ישראל", en: "Map of Israel", dhe: "גוררים ערים, ימים והרים למפה", den: "Drag places onto the map", g: [1, 9] },
+    { href: "games/pirate-trader/", game: "pirate-trader", world: "money", em: "🏴‍☠️", c: "#2E7D96", he: "סוחר הים", en: "Pirate Trader", dhe: "נמלים ובירות מסביב לעולם", den: "World ports and capitals", g: [3, 9] },
+    { href: "games/merchant-caravan/", game: "merchant-caravan", world: "money", em: "🐫", c: "#E0A83E", he: "שיירת הסוחרים", en: "Merchant Caravan", dhe: "מסלולים וחוזים", den: "Routes and contracts", g: [4, 9] },
+    { href: "games/lemonade-empire/", game: "lemonade-empire", world: "money", em: "🍋", c: "#3E9B61", he: "אימפריית הלימונדה", en: "Lemonade Empire", dhe: "מחיר, ביקוש ורווח", den: "Price, demand and profit", g: [3, 9] },
+    { href: "games/island-shop/", game: "island-shop", world: "money", em: "🏪", c: "#E8663D", he: "החנות באי", en: "Island Shop", dhe: "מלאי, שכירות ולקוחות", den: "Stock, rent and customers", g: [3, 9] },
+    { href: "games/kids-market/", game: "kids-market", world: "money", em: "📈", c: "#A6567D", he: "שוק הילדים", en: "Kids Market", dhe: "פיזור, עמלות וסבלנות", den: "Diversifying, fees, patience", g: [5, 9] },
+    { href: "games/sky-rescue/", game: "sky-rescue", world: "sky", em: "🚁", c: "#E8663D", he: "מסוק ההצלה", en: "Sky Rescue", dhe: "טיסת מסוק בתלת־ממד", den: "3D helicopter flying", g: [3, 9] }
+  ];
+  var lang = "he";
   try { lang = localStorage.getItem("geo-lang") === "en" ? "en" : "he"; } catch (e) {}
-  function apply() {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-he]").forEach((el) => { el.textContent = el.dataset[lang]; });
-    document.getElementById("lang").textContent = lang === "he" ? "English" : "עברית";
-    document.title = lang === "he" ? "משחקים לומדים" : "Learning Games";
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function h(tag, props) {
+    var n = document.createElement(tag); props = props || {};
+    Object.keys(props).forEach(function (k) { var v = props[k]; if (k === "text") n.textContent = v; else if (k === "class") n.className = v; else if (k === "style") n.setAttribute("style", v); else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), v); else if (v != null && v !== false) n.setAttribute(k, v === true ? "" : v); });
+    for (var i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c == null) continue; if (Array.isArray(c)) c.forEach(function (x) { if (x) n.append(x); }); else n.append(c); }
+    return n;
   }
-  document.getElementById("lang").addEventListener("click", () => {
-    lang = lang === "he" ? "en" : "he";
-    try { localStorage.setItem("geo-lang", lang); } catch (e) {}
-    apply();
-  });
-  apply();
-  fetch("workshop/games.json").then((r) => (r.ok ? r.json() : [])).then((list) => {
-    if (!Array.isArray(list) || !list.length) return;
-    const box = document.getElementById("workshop");
-    box.replaceChildren();
-    for (const g of list) {
-      if (!g || typeof g.slug !== "string" || !/^[a-z0-9-]+$/.test(g.slug)) continue;
-      const a = document.createElement("a"); a.className = "card"; a.href = "workshop/" + g.slug + "/";
-      const ic = document.createElement("span"); ic.className = "icon"; ic.textContent = String(g.emoji || "🎮");
-      const t = document.createElement("span");
-      const b = document.createElement("b"); b.textContent = String(g.title || g.slug);
-      const d = document.createElement("span"); d.className = "d"; d.textContent = String(g.subject || "");
-      t.append(b, d); a.append(ic, t); box.append(a);
+  // replace an element's children with a flat list, skipping empty entries
+  function fill(el) { var out = []; (function add(x) { if (x == null || x === false) return; if (Array.isArray(x)) x.forEach(add); else out.push(x); })([].slice.call(arguments, 1)); el.replaceChildren.apply(el, out); }
+  function L(he, en) { return lang === "he" ? he : en; }
+  function minutesFor(game) { var t = EduKit.time()[game] || {}, s = 0; Object.keys(t).forEach(function (d) { s += t[d]; }); return Math.round(s / 60); }
+  function card(g, i) {
+    var m = EduKit.player() ? minutesFor(g.game) : 0;
+    return h("a", { class: "card", href: g.href, style: "--c:" + g.c + ";animation-delay:" + (i * 40) + "ms" },
+      g.isNew ? h("span", { class: "new", text: L("חדש!", "New!") }) : null,
+      m ? h("span", { class: "mins num", text: m + L(" דק׳", " min") }) : null,
+      h("span", { class: "icon", "aria-hidden": "true", text: g.em }),
+      h("span", {}, h("b", { text: L(g.he, g.en) }), h("span", { class: "d", text: L(g.dhe, g.den) })));
+  }
+
+  function drawMap() {
+    var NS = "http://www.w3.org/2000/svg";
+    function s(tag, a) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); return e; }
+    var svg = s("svg", { viewBox: "0 0 1000 420", preserveAspectRatio: "xMidYMid meet", role: "group", "aria-label": L("מפת העולמות", "Map of the worlds") });
+    for (var w = 0; w < 6; w++) svg.append(s("path", { class: "wave-line", d: "M-50 " + (40 + w * 70) + " Q 200 " + (25 + w * 70) + " 450 " + (40 + w * 70) + " T 1050 " + (40 + w * 70) }));
+    var cl = s("g", { class: "cloud" }); cl.append(s("ellipse", { cx: 60, cy: 40, rx: 50, ry: 16 }), s("ellipse", { cx: 90, cy: 30, rx: 34, ry: 16 })); svg.append(cl);
+    var cl2 = s("g", { class: "cloud b" }); cl2.append(s("ellipse", { cx: 40, cy: 210, rx: 40, ry: 13 }), s("ellipse", { cx: 64, cy: 202, rx: 26, ry: 12 })); svg.append(cl2);
+    var boat = s("text", { class: "boat", x: 300, y: 400, "font-size": 30 }); boat.textContent = "⛵"; svg.append(boat);
+    WORLDS.forEach(function (wd) {
+      var n = GAMES.filter(function (g) { return g.world === wd.id; }).length;
+      var g = s("g", { class: "island", tabindex: "0", role: "link", "aria-label": L(wd.he, wd.en) + (n ? " – " + n + L(" משחקים", " games") : "") });
+      g.append(s("ellipse", { cx: wd.x, cy: wd.y + 34, rx: 92, ry: 24, fill: "rgba(255,255,255,.35)" }));
+      g.append(s("path", { class: "land", fill: wd.land, stroke: "#FFFFFF", "stroke-width": 3, d: "M" + (wd.x - 84) + " " + (wd.y + 30) + " C" + (wd.x - 90) + " " + (wd.y - 10) + " " + (wd.x - 40) + " " + (wd.y - 46) + " " + wd.x + " " + (wd.y - 40) + " C" + (wd.x + 50) + " " + (wd.y - 48) + " " + (wd.x + 92) + " " + (wd.y - 6) + " " + (wd.x + 84) + " " + (wd.y + 30) + " Z" }));
+      g.append(s("path", { fill: "#F6E3B4", d: "M" + (wd.x - 84) + " " + (wd.y + 30) + " Q " + wd.x + " " + (wd.y + 48) + " " + (wd.x + 84) + " " + (wd.y + 30) + " Z" }));
+      var em = s("text", { class: "em", x: wd.x, y: wd.y + 6, "text-anchor": "middle" }); em.textContent = wd.em; g.append(em);
+      var lb = s("text", { class: "lbl", x: wd.x, y: wd.y + 72, "text-anchor": "middle" }); lb.textContent = L(wd.he, wd.en); g.append(lb);
+      function go() { var el = document.getElementById("world-" + wd.id); if (el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); }
+      g.addEventListener("click", go); g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      svg.append(g);
+    });
+    document.getElementById("map").replaceChildren(svg);
+  }
+
+  function render() {
+    document.documentElement.lang = lang; document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-he]").forEach(function (el) { el.textContent = el.dataset[lang]; });
+    document.title = L("משחקים לומדים", "Learning Games");
+    var p = EduKit.player();
+    fill(document.getElementById("me"),
+      p ? h("button", { class: "pill", onclick: EduKit.openPlayers, "aria-label": L("החלפת שחקן", "Switch player") }, h("span", { class: "av", style: "--c:" + p.color, text: p.avatar }), h("span", { text: L("שלום, ", "Hi, ") + p.name })) : null,
+      p ? h("a", { class: "pill", href: "trophies/", text: "🏆 " + EduKit.awards().length }) : null,
+      h("button", { class: "pill", onclick: function () { lang = lang === "he" ? "en" : "he"; try { localStorage.setItem("geo-lang", lang); } catch (e) {} render(); }, text: L("English", "עברית") }));
+    var wel = document.getElementById("welcome"); wel.hidden = !!p;
+    if (!p) {
+      fill(document.getElementById("players"),
+        EduKit.players().map(function (x, i) { return h("button", { class: "player", style: "--c:" + x.color + ";animation-delay:" + i * 60 + "ms", onclick: function () { if (x.pin) EduKit.openPlayers("pin:" + x.id); else { EduKit.login(x.id); } } }, h("span", { class: "av", text: x.avatar }), h("b", { text: x.name }), x.pin ? h("small", { text: "🔒" }) : null); }),
+        h("button", { class: "player add", onclick: function () { EduKit.openPlayers("add"); } }, h("span", { class: "av", text: "＋" }), h("b", { text: L("שחקן חדש", "New player") })));
     }
-  }).catch(() => {});
+    var wk = document.getElementById("week"); wk.hidden = !p;
+    if (p) {
+      var st = EduKit.stats(), weekMin = 0, d0 = new Date(); d0.setDate(d0.getDate() - 6);
+      var from = d0.getFullYear() + "-" + String(d0.getMonth() + 1).padStart(2, "0") + "-" + String(d0.getDate()).padStart(2, "0"), t = EduKit.time();
+      Object.keys(t).forEach(function (g) { if (g === "hub") return; Object.keys(t[g]).forEach(function (d) { if (d >= from) weekMin += t[g][d] / 60; }); });
+      fill(wk,
+        h("div", { class: "stat" }, h("b", { class: "num", text: String(Math.round(weekMin)) }), h("span", { text: L("דקות השבוע", "minutes this week") })),
+        h("div", { class: "stat" }, h("b", { class: "num", text: String(st.streak) }), h("span", { text: L("🔥 ימים ברצף", "🔥 day streak") })),
+        h("div", { class: "stat" }, h("b", { class: "num", text: String(st.games) }), h("span", { text: L("משחקים שניסית", "games tried") })),
+        h("div", { class: "stat" }, h("a", { href: "trophies/" }, h("b", { class: "num", text: String(EduKit.awards().length) }), h("span", { text: L("🏆 פרסים", "🏆 awards") }))));
+    }
+    drawMap();
+    var picks = p && typeof p.grade === "number" ? GAMES.filter(function (g) { return p.grade >= g.g[0] && p.grade <= g.g[1]; }) : [];
+    var fy = document.getElementById("for-you"); fy.hidden = !picks.length;
+    if (picks.length) {
+      document.getElementById("for-you-sub").textContent = L("לכיתה " + EduKit.gradeName(p.grade), "for grade " + p.grade);
+      var fg = document.getElementById("for-you-grid"); fg.replaceChildren.apply(fg, picks.slice(0, 6).map(card));
+    }
+    var secs = document.getElementById("sections");
+    secs.replaceChildren.apply(secs, WORLDS.map(function (wd) {
+      var list = GAMES.filter(function (g) { return g.world === wd.id; });
+      var grid = wd.id === "workshop" ? h("div", { class: "grid", id: "workshop-grid" }, h("p", { class: "empty", text: L("משחקים חדשים מהסדנה יופיעו כאן.", "New games from the Workshop show up here.") })) : h("div", { class: "grid" }, list.map(card));
+      return h("section", { class: "world" }, h("h2", { class: "sec", id: "world-" + wd.id }, h("span", { text: wd.em + " " + L(wd.he, wd.en) })), grid);
+    }));
+    loadWorkshop();
+  }
+  function loadWorkshop() {
+    fetch("workshop/games.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+      var box = document.getElementById("workshop-grid"); if (!box || !Array.isArray(list) || !list.length) return;
+      box.replaceChildren.apply(box, list.filter(function (g) { return g && typeof g.slug === "string" && /^[a-z0-9-]+$/.test(g.slug); }).map(function (g, i) {
+        return card({ href: "workshop/" + g.slug + "/", game: g.slug, em: String(g.emoji || "🎮"), c: "#8C7A5B", he: String(g.title || g.slug), en: String(g.title || g.slug), dhe: String(g.subject || ""), den: String(g.subject || "") }, i);
+      }));
+    }).catch(function () {});
+  }
+  EduKit.on("login", render); EduKit.on("logout", render);
+  addEventListener("storage", function (e) { if (e.key === "edu-kit-v1") setTimeout(render, 50); });
+  new MutationObserver(function (m) { m.forEach(function (x) { x.removedNodes.forEach(function (n) { if (n.id === "ek-sheet") render(); }); }); }).observe(document.body, { childList: true });
+  render();
+})();
 </script>
 </body>
 </html>

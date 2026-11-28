@@ -9,7 +9,8 @@
   function load() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return Object.assign(LC.newState(), s); } catch (e) {} return LC.newState(); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   var S = load();
-  function report(type, data) { try { if (window.parent !== window) window.parent.postMessage(Object.assign({ source: "edu-game", game: "letter-candles", type: type }, data), "*"); } catch (e) {} }
+  function report(type, data) {
+    if (type === "award" && window.EduKit) window.EduKit.award({ game: "letter-candles", id: data.id, title: data.title, icon: data.icon }); try { if (window.parent !== window) window.parent.postMessage(Object.assign({ source: "edu-game", game: "letter-candles", type: type }, data), "*"); } catch (e) {} }
 
   function h(tag, props) {
     var n = document.createElement(tag); props = props || {};

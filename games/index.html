@@ -61,7 +61,7 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="pill" id="back" href="../geo-kids/">🌍 <span id="back-label">מסע סביב העולם</span></a>
+    <a class="pill" id="back" href="../">🏠 <span id="back-label">כל המשחקים</span></a>
     <button class="pill" id="lang" type="button" onclick="toggleLang()">English</button>
   </div>
   <header>
@@ -95,9 +95,9 @@
       en: ["Kids Market", "Buy shares in silly companies and read the news that moves prices."] }
   ];
   var TEXT = {
-    he: { title: "משחקי מסחר 💰", subtitle: "קונים בזול, מוכרים ביוקר — ולומדים על העולם!", back: "מסע סביב העולם",
+    he: { title: "משחקי מסחר 💰", subtitle: "קונים בזול, מוכרים ביוקר — ולומדים על העולם!", back: "כל המשחקים",
           other: "English", footer: "בלי פרסומות, בלי קניות, בלי מעקב. ההתקדמות נשמרת רק במכשיר שלכם.", play: "▶ לשחק" },
-    en: { title: "Trading Games 💰", subtitle: "Buy low, sell high — and learn about the world!", back: "Around the World",
+    en: { title: "Trading Games 💰", subtitle: "Buy low, sell high — and learn about the world!", back: "All games",
           other: "עברית", footer: "No ads, no purchases, no tracking. Progress is saved only on your device.", play: "▶ Play" }
   };
   function getLang() {
@@ -136,5 +136,6 @@
   }
   render();
 </script>
+<script src="../kit/edu-kit.js" defer></script>
 </body>
 </html>

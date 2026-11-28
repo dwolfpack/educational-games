@@ -1,0 +1,70 @@
+/* EduKit shared UI. Everything is prefixed ek- so it never collides with a game's own styles. */
+#ek-dock { position: fixed; z-index: 2147483000; inset-inline-start: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; padding: 6px; padding-inline-start: max(6px, env(safe-area-inset-left)); background: rgba(20, 24, 48, .72); backdrop-filter: blur(8px); border-start-end-radius: 18px; border-end-end-radius: 18px; box-shadow: 0 6px 20px rgba(0,0,0,.25); font-family: "Rubik", "Heebo", system-ui, sans-serif; }
+[dir="ltr"] #ek-dock, #ek-dock:dir(ltr) { border-radius: 0 18px 18px 0; }
+#ek-dock:not(.open) { padding: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+#ek-dock:not(.open) > :not(#ek-tab) { display: none !important; }
+#ek-tab { width: 26px !important; height: 58px !important; border-radius: 0 14px 14px 0 !important; background: rgba(20, 24, 48, .78) !important; font-size: 16px !important; padding: 0; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+[dir="rtl"] #ek-tab, #ek-dock:dir(rtl) #ek-tab { border-radius: 14px 0 0 14px !important; }
+#ek-tab span { display: block; transform: scale(.85); }
+#ek-dock.open #ek-tab { width: 44px !important; height: 22px !important; border-radius: 11px !important; font-size: 12px !important; }
+#ek-dock.open #ek-tab span { display: none; }
+#ek-dock.open #ek-tab::after { content: "▴"; color: #fff; }
+#ek-dock:not(.open) { animation: ek-peek 2.4s 1s ease-in-out 1; }
+@keyframes ek-peek { 30%, 60% { transform: translateY(-50%) translateX(calc(var(--ek-dir, 1) * 4px)); } }
+#ek-home { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; text-decoration: none; background: rgba(255,255,255,.12); }
+#ek-home:focus-visible { outline: 3px solid #FFC83D; outline-offset: 2px; }
+#ek-dock button { width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; font-size: 22px; cursor: pointer; background: rgba(255,255,255,.12); color: #fff; }
+#ek-who { box-shadow: 0 0 0 3px var(--ek-c, #888) inset; background: #fff !important; }
+#ek-read[aria-pressed="true"] { background: #FFC83D !important; animation: ek-pulse 1.4s ease-in-out infinite; }
+#ek-dock button:focus-visible { outline: 3px solid #FFC83D; outline-offset: 2px; }
+@keyframes ek-pulse { 50% { box-shadow: 0 0 0 6px rgba(255,200,61,.35); } }
+.ek-reading body *:not(#ek-dock):not(#ek-dock *):hover { outline: 2px dashed rgba(255,200,61,.75); outline-offset: 2px; cursor: help; }
+.ek-said { outline: 3px solid #FFC83D !important; outline-offset: 3px; background-color: rgba(255,200,61,.18) !important; border-radius: 6px; }
+
+.ek-hint, .ek-award { position: fixed; z-index: 2147483001; left: 50%; transform: translateX(-50%); font: 600 16px/1.35 "Rubik", "Heebo", system-ui, sans-serif; color: #fff; background: rgba(20, 24, 48, .94); border-radius: 16px; padding: 10px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-width: calc(100% - 32px); animation: ek-in .35s cubic-bezier(.2,1.4,.4,1); }
+.ek-hint { bottom: calc(18px + env(safe-area-inset-bottom)); }
+.ek-award { top: calc(14px + env(safe-area-inset-top)); display: flex; gap: 12px; align-items: center; border: 2px solid #FFC83D; }
+.ek-award small { display: block; color: #FFC83D; font-size: 12px; letter-spacing: .05em; }
+.ek-award b { font-size: 17px; }
+.ek-award-i { font-size: 36px; animation: ek-spin .8s cubic-bezier(.2,1.4,.4,1); }
+.ek-hint.out, .ek-award.out { opacity: 0; transition: opacity .4s, transform .4s; transform: translate(-50%, -10px); }
+@keyframes ek-in { from { opacity: 0; transform: translate(-50%, 14px) scale(.96); } }
+@keyframes ek-spin { from { transform: rotate(-200deg) scale(.3); } }
+
+#ek-sheet { position: fixed; inset: 0; z-index: 2147483002; display: grid; place-items: end center; font: 16px/1.4 "Rubik", "Heebo", system-ui, sans-serif; color: #1E2238; direction: rtl; }
+.ek-scrim { position: absolute; inset: 0; background: rgba(8, 10, 30, .55); opacity: 0; transition: opacity .25s; }
+.ek-panel { position: relative; width: min(560px, 100%); max-height: 92vh; overflow: auto; background: #FFFDF7; border-radius: 26px 26px 0 0; padding: 18px max(18px, env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 12px; transform: translateY(100%); transition: transform .32s cubic-bezier(.2,1,.3,1); }
+#ek-sheet.in .ek-scrim { opacity: 1; }
+#ek-sheet.in .ek-panel { transform: none; }
+@media (min-width: 640px) { #ek-sheet { place-items: center; } .ek-panel { border-radius: 26px; } }
+.ek-head { display: flex; align-items: center; gap: 10px; }
+.ek-head h2 { flex: 1; margin: 0; font-size: 24px; }
+.ek-x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #EFEBE0; font-size: 18px; cursor: pointer; }
+.ek-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.ek-player { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; border-radius: 20px; border: 2px solid #E5DFCF; background: #fff; cursor: pointer; font: inherit; color: inherit; transition: transform .15s, border-color .15s; }
+.ek-player:hover { transform: translateY(-2px); border-color: var(--ek-c, #FFC83D); }
+.ek-player.on { border-color: var(--ek-c); box-shadow: 0 0 0 3px var(--ek-c) inset; }
+.ek-player.add { border-style: dashed; }
+.ek-av { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 38px; background: #F6F1E3; box-shadow: 0 0 0 3px var(--ek-c, transparent); }
+.ek-player small { color: #6B6455; font-size: 13px; }
+.ek-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ek-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px; border-radius: 14px; border: 2px solid #E5DFCF; background: #fff; font: 700 16px inherit; color: #1E2238; text-decoration: none; cursor: pointer; font-family: inherit; }
+.ek-btn.go { background: #FFC83D; border-color: #E0A82A; font-size: 19px; min-height: 54px; }
+.ek-btn.ghost { border-color: transparent; color: #A33; }
+.ek-toggle { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 12px; background: #F6F1E3; cursor: pointer; }
+.ek-toggle input { width: 20px; height: 20px; }
+.ek-note { margin: 0; font-size: 13px; color: #6B6455; }
+.ek-err { margin: 0; color: #B3261E; min-height: 1.2em; font-weight: 600; }
+#ek-sheet input:not([type]), #ek-sheet input[inputmode], #ek-sheet select { min-height: 50px; border: 2px solid #E5DFCF; border-radius: 14px; padding: 0 14px; font: inherit; font-size: 18px; background: #fff; color: inherit; }
+.ek-avs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.ek-avs button { aspect-ratio: 1; border-radius: 14px; border: 2px solid #E5DFCF; background: #fff; font-size: 26px; cursor: pointer; }
+.ek-avs button[aria-pressed="true"] { border-color: #FFC83D; background: #FFF3CC; transform: scale(1.08); }
+.ek-dots { font-size: 34px; letter-spacing: 10px; text-align: center; color: #1E2238; }
+.ek-dots.bad { color: #B3261E; animation: ek-shake .35s; }
+@keyframes ek-shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.ek-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 300px; width: 100%; align-self: center; }
+.ek-pad button { min-height: 64px; border-radius: 18px; border: 2px solid #E5DFCF; background: #fff; font: 700 26px inherit; font-family: inherit; cursor: pointer; }
+.ek-veil { position: fixed; inset: 0; z-index: 2147482999; background: #0D1230; pointer-events: none; transition: opacity .45s ease; }
+.ek-veil.out { opacity: 0; }
+@media (max-width: 420px) { .ek-avs { grid-template-columns: repeat(6, 1fr); } }
+@media (prefers-reduced-motion: reduce) { #ek-sheet *, .ek-award, .ek-hint, .ek-award-i, #ek-read { animation: none !important; transition: none !important; } }

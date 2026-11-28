@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A1F4F">
+<title>חדר הפרסים 🏆</title>
+<style>
+  /* A trophy hall: dark velvet, warm spotlights, wooden shelves. */
+  :root { --velvet: #2A1F4F; --velvet-2: #1A1336; --shelf: #8A5A34; --shelf-2: #5E3B20; --gold: #FFC83D; --ink: #FFF8EC; --ink-soft: #CFC3E8; --card: rgba(255,255,255,.08); --font: "Rubik", "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font); color: var(--ink); min-height: 100vh; background: radial-gradient(80% 50% at 50% 0%, #4B3A8A, var(--velvet) 55%, var(--velvet-2)); }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 18px; }
+  a, button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 10px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 999px; background: var(--card); border: 1px solid rgba(255,255,255,.2); text-decoration: none; font-weight: 700; cursor: pointer; }
+  .hero { text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .hero .av { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 56px; background: #fff; box-shadow: 0 0 0 5px var(--c, var(--gold)), 0 0 40px rgba(255,200,61,.35); animation: pop .6s cubic-bezier(.2,1.6,.4,1); }
+  h1 { font-size: clamp(30px, 6vw, 44px); }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .stat { text-align: center; padding: 12px 6px; border-radius: 18px; background: var(--card); border: 1px solid rgba(255,255,255,.12); }
+  .stat b { display: block; font-size: 30px; font-variant-numeric: tabular-nums; color: var(--gold); }
+  .stat span { font-size: 13px; color: var(--ink-soft); }
+  .shelf { position: relative; padding: 18px 14px 26px; }
+  .shelf::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 20px; border-radius: 6px; background: linear-gradient(var(--shelf), var(--shelf-2)); box-shadow: 0 10px 20px rgba(0,0,0,.45); }
+  .shelf h2 { font-size: 18px; color: var(--ink-soft); margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+  .items { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .trophy { width: 108px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; animation: rise .5s both cubic-bezier(.2,1.3,.4,1); }
+  .trophy .i { font-size: 48px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); transition: transform .2s; }
+  .trophy:hover .i { transform: translateY(-4px) rotate(-6deg) scale(1.08); }
+  .trophy b { font-size: 13px; line-height: 1.25; }
+  .trophy small { font-size: 11px; color: var(--ink-soft); }
+  .bars { display: grid; gap: 8px; }
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) 60px; gap: 10px; align-items: center; font-size: 15px; }
+  .bar .track { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .bar .track i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--gold), #FF8A5B); transform-origin: right; animation: grow .9s both cubic-bezier(.2,1,.3,1); }
+  .bar .m { text-align: end; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+  .card { background: var(--card); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .empty { text-align: center; color: var(--ink-soft); padding: 28px 12px; }
+  .empty .big { font-size: 64px; display: block; margin-bottom: 6px; }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.9); } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } .trophy { width: 92px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="pill" href="../">🏠 כל המשחקים</a>
+    <button class="pill" id="switch" type="button">החלפת שחקן</button>
+  </div>
+  <section class="hero" id="hero"></section>
+  <section class="stats" id="stats"></section>
+  <section id="shelves"></section>
+  <section class="card" id="time"></section>
+</div>
+<script src="../kit/edu-kit.js"></script>
+<script>
+(function () {
+  var NAMES = { "orbit-command": "🚀 פיקוד המסלול", "letter-candles": "🕎 נרות האותיות", "word-islands": "🏝️ איי המילים", "math-kingdom": "👑 ממלכת המספרים", "geo-kids": "🧭 מסע סביב העולם", "geo-game-il": "🗺️ המפה של ישראל", "pirate-trader": "🏴‍☠️ סוחר הים", "merchant-caravan": "🐫 שיירת הסוחרים", "lemonade-empire": "🍋 אימפריית הלימונדה", "island-shop": "🏪 החנות באי", "kids-market": "📈 שוק הילדים", "sky-rescue": "🚁 מסוק ההצלה", "kit": "🌟 פרסי המסע", "flag-hop": "🐸 קפיצת דגלים", "hub": "🎒 משחקים לומדים" };
+  function h(tag, props) {
+    var n = document.createElement(tag); props = props || {};
+    Object.keys(props).forEach(function (k) { var v = props[k]; if (k === "text") n.textContent = v; else if (k === "class") n.className = v; else if (k === "style") n.setAttribute("style", v); else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), v); else if (v != null) n.setAttribute(k, v); });
+    for (var i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c == null) continue; if (Array.isArray(c)) c.forEach(function (x) { if (x) n.append(x); }); else n.append(c); }
+    return n;
+  }
+  function render() {
+    var p = EduKit.player();
+    var hero = document.getElementById("hero"), stats = document.getElementById("stats"), shelves = document.getElementById("shelves"), time = document.getElementById("time");
+    if (!p) {
+      hero.replaceChildren(h("div", { class: "empty" }, h("span", { class: "big", text: "🏆" }), h("h1", { text: "חדר הפרסים" }), h("p", { text: "בחרו מי משחק כדי לראות את הפרסים." })));
+      stats.replaceChildren(); shelves.replaceChildren(); time.hidden = true; return;
+    }
+    var aw = EduKit.awards(), st = EduKit.stats();
+    hero.replaceChildren(h("div", { class: "av", style: "--c:" + p.color, text: p.avatar }), h("h1", { text: "חדר הפרסים של " + p.name }));
+    stats.replaceChildren(
+      h("div", { class: "stat" }, h("b", { text: String(aw.length) }), h("span", { text: "🏆 פרסים" })),
+      h("div", { class: "stat" }, h("b", { text: String(st.minutes) }), h("span", { text: "⏱️ דקות למידה" })),
+      h("div", { class: "stat" }, h("b", { text: String(st.streak) }), h("span", { text: "🔥 ימים ברצף" })),
+      h("div", { class: "stat" }, h("b", { text: String(st.games) }), h("span", { text: "🎮 משחקים" })));
+    if (!aw.length) {
+      shelves.replaceChildren(h("div", { class: "card empty" }, h("span", { class: "big", text: "🌱" }), h("p", { text: "המדפים מחכים לפרס הראשון! שחקו משחק כמה דקות ותראו מה קורה." })));
+    } else {
+      var byGame = {};
+      aw.forEach(function (a) { (byGame[a.game] = byGame[a.game] || []).push(a); });
+      shelves.replaceChildren.apply(shelves, Object.keys(byGame).map(function (g) {
+        return h("div", { class: "shelf" }, h("h2", { text: NAMES[g] || g }),
+          h("div", { class: "items" }, byGame[g].sort(function (a, b) { return a.at - b.at; }).map(function (a, i) {
+            return h("div", { class: "trophy", style: "animation-delay:" + i * 70 + "ms", title: new Date(a.at).toLocaleDateString("he-IL") }, h("span", { class: "i", text: a.icon }), h("b", { text: a.title }), h("small", { text: new Date(a.at).toLocaleDateString("he-IL") }));
+          })));
+      }));
+    }
+    var t = EduKit.time(), rows = Object.keys(t).filter(function (g) { return g !== "hub"; }).map(function (g) { var s = 0; Object.keys(t[g]).forEach(function (d) { s += t[g][d]; }); return { g: g, m: Math.round(s / 60) }; }).filter(function (r) { return r.m > 0; }).sort(function (a, b) { return b.m - a.m; });
+    time.hidden = !rows.length;
+    var max = rows.length ? rows[0].m : 1;
+    time.replaceChildren(h("h2", { text: "⏱️ זמן משחק לפי משחק" }), h("div", { class: "bars" }, rows.map(function (r) {
+      return h("div", { class: "bar" }, h("span", { text: NAMES[r.g] || r.g }), h("span", { class: "m", text: r.m + " דק׳" }), h("span", { class: "track" }, h("i", { style: "width:" + Math.max(4, r.m / max * 100) + "%" })));
+    })));
+  }
+  document.getElementById("switch").addEventListener("click", EduKit.openPlayers);
+  EduKit.on("login", render); EduKit.on("logout", render); EduKit.on("award", render);
+  new MutationObserver(function (m) { m.forEach(function (x) { x.removedNodes.forEach(function (n) { if (n.id === "ek-sheet") render(); }); }); }).observe(document.body, { childList: true });
+  render();
+})();
+</script>
+</body>
+</html>

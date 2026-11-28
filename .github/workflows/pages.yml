@@ -38,7 +38,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html geo-kids games math-kingdom workshop _site/
+          cp -r index.html kit trophies geo-kids games math-kingdom workshop _site/
           mkdir -p _site/geo-game-il _site/word-islands
           cp -r geo-game-il/dist/. _site/geo-game-il/
           cp -r word-islands/dist/. _site/word-islands/

@@ -16,6 +16,7 @@
 
   // Tell a hosting page (Game Workshop) about awards and progress. Harmless when there is none.
   function report(type, data) {
+    if (type === "award" && window.EduKit) window.EduKit.award({ game: "orbit-command", id: data.id, title: data.title, icon: data.icon });
     try { if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ source: "edu-game", game: "orbit-command", type: type }, data), "*"); } catch (e) {}
   }
 
