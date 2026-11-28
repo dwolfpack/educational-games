@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flag Hop</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(#bfe6ff,#e8f7ff);color:#17223B}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+.hide{display:none}
+h1{font-size:clamp(32px,7vw,64px);margin:0}
+p{font-size:clamp(16px,2.6vw,22px);margin:0;max-width:34ch}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px}
+.big{background:#F0641E;color:#fff;font-size:26px;font-weight:800;padding:16px 44px;box-shadow:0 6px 0 #b8460f}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #b8460f}
+.top{position:fixed;top:12px;inset-inline:12px;display:flex;justify-content:space-between;gap:8px;z-index:2}
+.top button{background:#fff;min-width:48px;min-height:48px;padding:0 14px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.q{font-size:clamp(22px,4vw,36px);font-weight:800}
+.flags{display:grid;grid-template-columns:repeat(2,minmax(120px,190px));gap:16px}
+.flags button{background:#fff;font-size:clamp(56px,10vw,96px);padding:10px;box-shadow:0 5px 0 #c7d6e0;line-height:1.1}
+.flags button.ok{background:#c9f2d6}.flags button.no{background:#ffe0d6;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{min-height:1.6em;font-weight:700;color:#5B4BC4}
+.stars{font-size:28px;letter-spacing:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="top"><button id="lang">English</button><span class="stars" id="stars"></span><button id="mute" aria-label="sound">🔊</button></div>
+<div class="scr" id="start"><div style="font-size:72px">🐸🌍</div><h1 data-t="title"></h1><p data-t="goal"></p><button class="big" id="play" data-t="play"></button></div>
+<div class="scr hide" id="game"><p class="q" id="q"></p><div class="flags" id="flags"></div><p class="hint" id="hint"></p></div>
+<div class="scr hide" id="end"><div style="font-size:72px">🏆</div><h1 data-t="done"></h1><p id="sum"></p><button class="big" id="again" data-t="again"></button></div>
+<script>
+const C=[["fr","צרפת","France","פריז","Paris"],["it","איטליה","Italy","רומא","Rome"],["jp","יפן","Japan","טוקיו","Tokyo"],["br","ברזיל","Brazil","ברזיליה","Brasília"],["eg","מצרים","Egypt","קהיר","Cairo"],["ca","קנדה","Canada","אוטווה","Ottawa"],["gr","יוון","Greece","אתונה","Athens"],["mx","מקסיקו","Mexico","מקסיקו סיטי","Mexico City"],["in","הודו","India","ניו דלהי","New Delhi"],["es","ספרד","Spain","מדריד","Madrid"],["de","גרמניה","Germany","ברלין","Berlin"],["ke","קניה","Kenya","ניירובי","Nairobi"],["au","אוסטרליה","Australia","קנברה","Canberra"],["ar","ארגנטינה","Argentina","בואנוס איירס","Buenos Aires"],["no","נורווגיה","Norway","אוסלו","Oslo"],["il","ישראל","Israel","ירושלים","Jerusalem"]];
+const T={he:{title:"קפיצת דגלים",goal:"הצפרדע רוצה לקפוץ לדגל הנכון. מצאו את הדגל של המדינה!",play:"שחקו",done:"כל הכבוד!",again:"שוב",q:(c,lv)=>lv>4?"באיזו מדינה הבירה היא "+c[3]+"?":"איפה הדגל של "+c[1]+"?",hint:c=>"רמז: הבירה של "+c[1]+" היא "+c[3],sum:n=>"ענית נכון על "+n+" שאלות 🌟",ok:["מעולה!","יופי!","בול!"],lang:"English"},
+en:{title:"Flag Hop",goal:"The frog wants to hop onto the right flag. Find each country's flag!",play:"Play",done:"Well done!",again:"Play again",q:(c,lv)=>lv>4?"Which country has the capital "+c[4]+"?":"Where is the flag of "+c[2]+"?",hint:c=>"Hint: the capital of "+c[2]+" is "+c[4],sum:n=>"You got "+n+" right 🌟",ok:["Great!","Nice!","Spot on!"],lang:"עברית"}};
+let L="he",muted=false,ac=null,score=0,round=0,lv=0,cur=null,tries=0;
+const $=id=>document.getElementById(id);
+const flag=cc=>String.fromCodePoint(...[...cc.toUpperCase()].map(ch=>127397+ch.charCodeAt(0)));
+function txt(){document.documentElement.lang=L;document.documentElement.dir=L==="he"?"rtl":"ltr";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[L][e.dataset.t]);$("lang").textContent=T[L].lang;if(cur)$("q").textContent=T[L].q(cur,lv)}
+function beep(f,d){if(muted)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function show(id){["start","game","end"].forEach(s=>$(s).classList.toggle("hide",s!==id))}
+function next(){if(round>=10){show("end");$("sum").textContent=T[L].sum(score);return}round++;tries=0;$("hint").textContent="";
+const n=lv>2?4:lv>0?3:2;const pool=[...C].sort(()=>Math.random()-.5);cur=pool[0];const opts=pool.slice(0,n).sort(()=>Math.random()-.5);
+$("q").textContent=T[L].q(cur,lv);const box=$("flags");box.innerHTML="";box.style.gridTemplateColumns="repeat("+(n>2?2:2)+",minmax(120px,190px))";
+opts.forEach(c=>{const b=document.createElement("button");b.textContent=flag(c[0]);b.setAttribute("aria-label",L==="he"?c[1]:c[2]);b.onclick=()=>pick(b,c);box.appendChild(b)})}
+function pick(b,c){if(c===cur){b.classList.add("ok");beep(660,.15);setTimeout(()=>beep(880,.2),120);if(tries===0){score++;lv=Math.min(8,lv+1)}$("stars").textContent="⭐".repeat(Math.min(score,10));$("hint").textContent=T[L].ok[score%3];setTimeout(next,900)}
+else{b.classList.add("no");beep(220,.2);tries++;lv=Math.max(0,lv-1);$("hint").textContent=T[L].hint(cur);setTimeout(()=>b.classList.remove("no"),400)}}
+$("play").onclick=$("again").onclick=()=>{score=0;round=0;lv=0;$("stars").textContent="";show("game");next()};
+$("lang").onclick=()=>{L=L==="he"?"en":"he";txt()};
+$("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊"};
+txt();
+</script></body></html>

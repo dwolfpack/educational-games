@@ -15,16 +15,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate geo-kids country data
+        run: node scripts/validate-countries-data.js
+      # The two Vite apps are built; everything else is plain static files.
+      - name: Build geo-game-il
+        working-directory: geo-game-il
+        run: npm ci && npm test && npm run build
+      - name: Build word-islands
+        working-directory: word-islands
+        run: npm ci && npm test && npm run build
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r index.html geo-kids games math-kingdom workshop _site/
+          mkdir -p _site/geo-game-il _site/word-islands
+          cp -r geo-game-il/dist/. _site/geo-game-il/
+          cp -r word-islands/dist/. _site/word-islands/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -1,11 +1,111 @@
 <!DOCTYPE html>
-<html lang="he">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=geo-kids/">
-<title>מסע סביב העולם</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E4EFEE">
+<title>משחקים לומדים</title>
+<style>
+  :root {
+    --bg: #E4EFEE; --card: #FFFCF3; --ink: #1E2C2A; --ink-soft: #5B6D69;
+    --coral: #D6553B; --sky: #2E7D96; --leaf: #4C9166; --sun: #E0A83E; --berry: #A6567D;
+    --line: #D7E3DE; --radius: 20px; --shadow: 0 4px 14px rgba(20,35,33,.09);
+    --font: "Heebo", "Rubik", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font); color: var(--ink); min-height: 100vh; background-color: var(--bg);
+    background-image: radial-gradient(circle at 1px 1px, rgba(30,44,42,.07) 1px, transparent 0); background-size: 22px 22px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+  h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.1; }
+  .sub { color: var(--ink-soft); font-size: 18px; margin-top: 6px; }
+  .lang { min-height: 48px; min-width: 48px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); font: inherit; font-weight: 700; cursor: pointer; }
+  h2 { font-size: 22px; margin: 28px 0 12px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  h2 small { font-size: 15px; font-weight: 400; color: var(--ink-soft); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  a.card { display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); min-height: 88px; transition: transform .12s, border-color .12s; }
+  a.card:hover, a.card:focus-visible { transform: translateY(-2px); border-color: var(--c, var(--sky)); outline: none; }
+  .icon { font-size: 40px; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 16px; background: color-mix(in srgb, var(--c, var(--sky)) 16%, white); flex: none; }
+  .card b { display: block; font-size: 18px; line-height: 1.2; }
+  .card span.d { color: var(--ink-soft); font-size: 14px; line-height: 1.35; display: block; margin-top: 3px; }
+  .empty { color: var(--ink-soft); font-size: 15px; padding: 14px 16px; border: 2px dashed var(--line); border-radius: var(--radius); }
+  footer { margin-top: 36px; color: var(--ink-soft); font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { a.card { transition: none; } }
+</style>
 </head>
 <body>
-<p>מעבירים אתכם למשחק... <a href="geo-kids/">לחצו כאן אם זה לא קורה אוטומטית</a></p>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 data-he="משחקים לומדים 🎒" data-en="Learning Games 🎒"></h1>
+      <p class="sub" data-he="גיאוגרפיה, חשבון, אנגלית וכסף – בלי פרסומות ובלי רכישות." data-en="Geography, maths, English and money – no ads, no purchases."></p>
+    </div>
+    <button class="lang" id="lang" type="button">English</button>
+  </header>
+
+  <h2><span data-he="🌍 גיאוגרפיה" data-en="🌍 Geography"></span></h2>
+  <div class="grid">
+    <a class="card" href="geo-kids/" style="--c: var(--sky)"><span class="icon">🧭</span><span><b data-he="מסע סביב העולם" data-en="Around the World"></b><span class="d" data-he="מדינות, בירות ודגלים מכל העולם" data-en="Countries, capitals and flags"></span></span></a>
+    <a class="card" href="geo-game-il/" style="--c: var(--leaf)"><span class="icon">🗺️</span><span><b data-he="המפה של ישראל" data-en="Map of Israel"></b><span class="d" data-he="גוררים ערים, ימים והרים למקום הנכון במפה" data-en="Drag cities, seas and mountains onto the map"></span></span></a>
+  </div>
+
+  <h2><span data-he="🔢 חשבון ושפה" data-en="🔢 Maths & language"></span></h2>
+  <div class="grid">
+    <a class="card" href="math-kingdom/" style="--c: var(--berry)"><span class="icon">👑</span><span><b data-he="ממלכת המספרים והצורות" data-en="Kingdom of Numbers & Shapes"></b><span class="d" data-he="18 משחקי חשבון וגאומטריה לכיתה א׳ ולכיתה ה׳" data-en="18 maths and geometry games, grades 1 and 5"></span></span></a>
+    <a class="card" href="word-islands/" style="--c: var(--sun)"><span class="icon">🏝️</span><span><b data-he="איי המילים" data-en="Word Islands"></b><span class="d" data-he="אוצר מילים באנגלית לגילאי 5–10" data-en="English vocabulary for ages 5–10"></span></span></a>
+  </div>
+
+  <h2><span data-he="💰 כסף ומסחר" data-en="💰 Money & trading"></span> <small data-he="קונים בזול, מוכרים ביוקר" data-en="buy low, sell high"></small></h2>
+  <div class="grid">
+    <a class="card" href="games/pirate-trader/" style="--c: var(--sky)"><span class="icon">🏴‍☠️</span><span><b data-he="סוחר הים" data-en="Pirate Trader"></b><span class="d" data-he="נמלים ובירות מסביב לעולם" data-en="World ports and capitals"></span></span></a>
+    <a class="card" href="games/merchant-caravan/" style="--c: var(--sun)"><span class="icon">🐫</span><span><b data-he="שיירת הסוחרים" data-en="Merchant Caravan"></b><span class="d" data-he="תכנון מסלולים וחוזים" data-en="Route planning and contracts"></span></span></a>
+    <a class="card" href="games/lemonade-empire/" style="--c: var(--leaf)"><span class="icon">🍋</span><span><b data-he="אימפריית הלימונדה" data-en="Lemonade Empire"></b><span class="d" data-he="מחיר, ביקוש ורווח" data-en="Price, demand and profit"></span></span></a>
+    <a class="card" href="games/island-shop/" style="--c: var(--coral)"><span class="icon">🏝️</span><span><b data-he="החנות באי" data-en="Island Shop"></b><span class="d" data-he="מלאי, שכירות ולקוחות" data-en="Stock, rent and customers"></span></span></a>
+    <a class="card" href="games/kids-market/" style="--c: var(--berry)"><span class="icon">📈</span><span><b data-he="שוק הילדים" data-en="Kids Market"></b><span class="d" data-he="פיזור, עמלות וסבלנות" data-en="Diversifying, fees and patience"></span></span></a>
+  </div>
+
+  <h2><span data-he="🚁 הרפתקה" data-en="🚁 Adventure"></span></h2>
+  <div class="grid">
+    <a class="card" href="games/sky-rescue/" style="--c: var(--coral)"><span class="icon">🚁</span><span><b data-he="מסוק ההצלה" data-en="Sky Rescue"></b><span class="d" data-he="טיסת מסוק בתלת־ממד" data-en="3D helicopter flying"></span></span></a>
+  </div>
+
+  <h2><span data-he="🛠️ נוצרו בסדנה" data-en="🛠️ Made in the Workshop"></span></h2>
+  <div class="grid" id="workshop"><p class="empty" data-he="משחקים חדשים מהסדנה יופיעו כאן." data-en="New games from the Workshop show up here."></p></div>
+
+  <footer data-he="בלי חשבונות, בלי מעקב ובלי פרסומות." data-en="No accounts, no tracking, no ads."></footer>
+</div>
+<script>
+  let lang = "he";
+  try { lang = localStorage.getItem("geo-lang") === "en" ? "en" : "he"; } catch (e) {}
+  function apply() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-he]").forEach((el) => { el.textContent = el.dataset[lang]; });
+    document.getElementById("lang").textContent = lang === "he" ? "English" : "עברית";
+    document.title = lang === "he" ? "משחקים לומדים" : "Learning Games";
+  }
+  document.getElementById("lang").addEventListener("click", () => {
+    lang = lang === "he" ? "en" : "he";
+    try { localStorage.setItem("geo-lang", lang); } catch (e) {}
+    apply();
+  });
+  apply();
+  fetch("workshop/games.json").then((r) => (r.ok ? r.json() : [])).then((list) => {
+    if (!Array.isArray(list) || !list.length) return;
+    const box = document.getElementById("workshop");
+    box.replaceChildren();
+    for (const g of list) {
+      if (!g || typeof g.slug !== "string" || !/^[a-z0-9-]+$/.test(g.slug)) continue;
+      const a = document.createElement("a"); a.className = "card"; a.href = "workshop/" + g.slug + "/";
+      const ic = document.createElement("span"); ic.className = "icon"; ic.textContent = String(g.emoji || "🎮");
+      const t = document.createElement("span");
+      const b = document.createElement("b"); b.textContent = String(g.title || g.slug);
+      const d = document.createElement("span"); d.className = "d"; d.textContent = String(g.subject || "");
+      t.append(b, d); a.append(ic, t); box.append(a);
+    }
+  }).catch(() => {});
+</script>
 </body>
 </html>
