@@ -26,6 +26,8 @@ jobs:
         run: node scripts/validate-countries-data.js
       - name: Check Orbit Command content
         run: node games/orbit-command/tests/sim.js
+      - name: Check Candles of Letters content
+        run: node games/letter-candles/tests/sim.js
       # The two Vite apps are built; everything else is plain static files.
       - name: Build geo-game-il
         working-directory: geo-game-il

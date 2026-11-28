@@ -1,0 +1,14 @@
+{
+  "name": "Candles of Letters — נרות האותיות",
+  "short_name": "נרות האותיות",
+  "description": "Light the Hanukkah candles by reading Hebrew syllables with nikkud. For first grade.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121B4A",
+  "theme_color": "#121B4A",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

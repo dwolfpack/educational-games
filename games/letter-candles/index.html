@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121B4A">
+<meta name="description" content="Candles of Letters — light the Hanukkah candles by reading Hebrew syllables with nikkud. For first grade.">
+<title>נרות האותיות 🕎</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<header class="hud">
+  <a class="round" href="../../" aria-label="לכל המשחקים">🏠</a>
+  <button class="jar" id="jar" type="button" aria-label="צנצנת הכוכבים">
+    <span class="jar-glass"><i id="jar-fill"></i></span>
+    <b id="jar-count" class="num">0</b><span>⭐</span>
+  </button>
+  <button class="round" id="btn-sound" type="button" aria-label="צליל">🔊</button>
+</header>
+<main id="app" aria-live="polite"></main>
+<script src="logic.js"></script>
+<script src="ui.js"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("sw.js").catch(function () {});
+</script>
+</body>
+</html>
