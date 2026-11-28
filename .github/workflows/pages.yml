@@ -24,6 +24,8 @@ jobs:
           node-version: 20
       - name: Validate geo-kids country data
         run: node scripts/validate-countries-data.js
+      - name: Check Orbit Command content
+        run: node games/orbit-command/tests/sim.js
       # The two Vite apps are built; everything else is plain static files.
       - name: Build geo-game-il
         working-directory: geo-game-il
